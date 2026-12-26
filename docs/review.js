@@ -29,7 +29,12 @@ function wrapped(value,x,y,width){
 function captionBand(s,d){
  box(0,900,1920,180,'#06101b')
  line([[0,901],[1920,901]],'#32526c',2)
- if(selectedTest||(s>=8&&s<153)){
+ // Leave explicit timeline selections on their original engineering check.
+ if(!selectedTest && s>=60.5 && s<67){
+  reviewText(words('CONTAINERS 01 + 02|КОНТЕЙНЕРИ 01 + 02|КОНТЕЙНЕРЫ 01 + 02'),66,941,26,442,blue)
+  reviewText(words('Proposal|Пропозиція|Предложение'),66,986,34,442,yellow)
+  wrapped(words('To reduce the workload on SpaceX engineers, volunteers from Tesla and the Mars Society could prepare both containers.|Щоб зменшити навантаження на інженерів SpaceX, підготовку обох контейнерів можна доручити ентузіастам із Tesla та Марсіанської спільноти.|Чтобы снизить нагрузку на инженеров SpaceX, подготовку обоих контейнеров можно поручить энтузиастам из Tesla и Марсианского общества.'),555,966,1295)
+ }else if(selectedTest||(s>=8&&s<153)){
   const id=selectedTest||tests.findLast(([at])=>s>=at)[1],op=operations[id-1]
   const code=op[2]==='—'?'':('   ·   '+op[2].replace(' s',words(' s| с| с')))
   reviewText(words('TEST|ПЕРЕВІРКА|ПРОВЕРКА')+' '+pad(id)+code,66,938,24,570,blue)
