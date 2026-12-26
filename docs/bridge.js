@@ -2,7 +2,7 @@ window.player={
  get active(){return play},
  get position(){return time},
  stop(){play=false;if(typeof prior!=='undefined')prior=false},
- start(){if(!play){last=performance.now();if(time>=60 && !document.querySelector('.bar'))time=0; play=true}},
+ start(){if(!play){last=performance.now();if(time>=40 && !document.querySelector('.bar'))time=0; play=true}},
  toggle:pause,seek,
  full:()=>C.requestFullscreen(),
  date:()=>new Date(base+Math.floor(convert(time,0)+1e-8)*day).toISOString().slice(0,10)
@@ -28,8 +28,8 @@ window.player.sample=function(){
  }
  if(t>=36.4&&t<37)return {kind:'burn'}
  if(t>=24&&t<34)return {kind:'orbit',remaining:(convert(34,0)-d)*24}
- if(t>=37&&t<44)return {kind:'surface',sol:1+Math.floor((d-B)/1.02749125)}
- const f=F[t<44?0:1],p=point(f.path,d-f.start),earth=planet(d,false)
- return {kind:t>=44?'second':t>=10?'brake':'cruise',days:Math.floor(d-f.start+1e-7),
+ if(t>=37)return {kind:'surface',sol:1+Math.floor((d-B)/1.02749125)}
+ const f=F[0],p=point(f.path,d-f.start),earth=planet(d,false)
+ return {kind:t>=10?'brake':'cruise',days:Math.floor(d-f.start+1e-7),
  distance:hypot(p[0]-earth[0],p[1]-earth[1])*149.5978707}
 }

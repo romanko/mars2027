@@ -1,4 +1,20 @@
 const captions={
+ "Flight data analysis": [
+  "Аналіз польотних даних",
+  "Анализ полётных данных"
+ ],
+ "Mission summary": [
+  "Підсумок місії",
+  "Итоги миссии"
+ ],
+ "Model verification": [
+  "Перевірка моделі",
+  "Проверка модели"
+ ],
+ "Compare measurements with predictions": [
+  "Зіставлення вимірювань із прогнозом",
+  "Сопоставление измерений с прогнозом"
+ ],
  "Starlinks and Optimus": [
   "Starlink та Optimus",
   "Starlink и Optimus"
@@ -42,10 +58,6 @@ const captions={
  "KOROLEV / NOV 01, 2028": [
   "КОРОЛЬОВ / 01.11.2028",
   "КОРОЛЁВ / 01.11.2028"
- ],
- "DECEMBER 1, 2028": [
-  "1 ГРУДНЯ 2028",
-  "1 ДЕКАБРЯ 2028"
  ],
  "Entry telemetry": [
   "Телеметрія входу",
@@ -363,10 +375,6 @@ const captions={
   "Паливо 1 600 т на орбіті → 379,5 т у перельоті",
   "Топливо 1 600 т на орбите → 379,5 т в перелёте"
  ],
- "FLIGHT DATA / NEXT STARSHIP": [
-  "ДАНІ ДЛЯ НАСТУПНОГО STARSHIP",
-  "ДАННЫЕ ДЛЯ СЛЕДУЮЩЕГО STARSHIP"
- ],
  "Entry heating": [
   "Нагрів під час входу",
   "Нагрев при входе"
@@ -434,14 +442,6 @@ const captions={
  "28.3 t / MODEL": [
   "28,3 т / МОДЕЛЬ",
   "28,3 т / МОДЕЛЬ"
- ],
- "LAUNCH 02 / DEC 01": [
-  "СТАРТ 02 / 1 ГРУ",
-  "СТАРТ 02 / 1 ДЕК"
- ],
- "ARRIVAL 02": [
-  "ПРИБУТТЯ 02",
-  "ПРИБЫТИЕ 02"
  ],
  "ENTRY / 125 km": [
   "ВХІД / 125 км",
@@ -519,10 +519,6 @@ const captions={
   "518 діб",
   "518 суток"
  ],
- "30 days to learn": [
-  "30 днів на аналіз",
-  "30 дней на анализ"
- ],
  "6 landing rods": [
   "6 опор",
   "6 опор"
@@ -558,26 +554,6 @@ const captions={
  "Mobility on ice": [
   "Рух на льоду",
   "Движение по льду"
- ],
- "Data comparison": [
-  "Порівняння даних",
-  "Сравнение данных"
- ],
- "Second departure": [
-  "Другий відліт",
-  "Второй отлёт"
- ],
- "Second arrival": [
-  "Друге прибуття",
-  "Второе прибытие"
- ],
- "Mission dates": [
-  "Дати місії",
-  "Даты миссии"
- ],
- "Test windows": [
-  "Періоди випробувань",
-  "Периоды испытаний"
  ],
  "Mission architecture": [
   "Архітектура місії",
@@ -667,21 +643,9 @@ const captions={
   "Наземні тести",
   "Наземные испытания"
  ],
- "317-day transfer for software validation": [
-  "317 діб перельоту для перевірки ПЗ",
-  "317 суток перелёта для проверки ПО"
- ],
- "30-day analysis window": [
-  "30 діб на аналіз",
-  "30 суток на анализ"
- ],
  "Validate updates during cruise": [
   "Перевірка оновлень під час перельоту",
   "Проверка обновлений в полёте"
- ],
- "SECOND MISSION": [
-  "ДРУГА МІСІЯ",
-  "ВТОРАЯ МИССИЯ"
  ],
  "3 × Starlink": [
   "3 × Starlink",
@@ -707,7 +671,7 @@ function L(value){
  if(locale==='en')return s
  const match=captions[s.trim().replace(/\s+/g,' ')]
  if(match)return match[k]
- return s.replace('518 D + 48 H',k?'518 сут. + 48 ч':'518 діб + 48 год').replace('317 D',k?'317 сут.':'317 діб').replace('MARS 2027','МАРС 2027').replace('48 h 28 min',k?'48 ч 28 мин':'48 год 28 хв').replace(' TO LAUNCH 02',k?' ДО СТАРТА 02':' ДО СТАРТУ 02').replace('LEARN. FIX. UPGRADE.',k?'ИЗУЧИТЬ. ИСПРАВИТЬ. УЛУЧШИТЬ.':'ВИВЧИТИ. ВИПРАВИТИ. ПОКРАЩИТИ.').replace(/30 D(AYS)? /,k?'30 ДНЕЙ ':'30 ДНІВ ').replace(' EARTH DAYS LATER',k?' суток спустя':' діб потому').replace(' / flight',' / рейс').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,m=>(k?'ЯНВ ФЕВ МАР АПР МАЙ ИЮН ИЮЛ АВГ СЕН ОКТ НОЯ ДЕК':'СІЧ ЛЮТ БЕР КВІ ТРА ЧЕР ЛИП СЕР ВЕР ЖОВ ЛИС ГРУ').split(' ')['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(m)])
+ return s.replace('518 D + 48 H',k?'518 сут. + 48 ч':'518 діб + 48 год').replace('MARS 2027','МАРС 2027').replace('48 h 28 min',k?'48 ч 28 мин':'48 год 28 хв').replace(' TO LAUNCH 02',k?' ДО СТАРТА 02':' ДО СТАРТУ 02').replace('LEARN. FIX. UPGRADE.',k?'ИЗУЧИТЬ. ИСПРАВИТЬ. УЛУЧШИТЬ.':'ВИВЧИТИ. ВИПРАВИТИ. ПОКРАЩИТИ.').replace(/30 D(AYS)? /,k?'30 ДНЕЙ ':'30 ДНІВ ').replace(' EARTH DAYS LATER',k?' суток спустя':' діб потому').replace(' / flight',' / рейс').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,m=>(k?'ЯНВ ФЕВ МАР АПР МАЙ ИЮН ИЮЛ АВГ СЕН ОКТ НОЯ ДЕК':'СІЧ ЛЮТ БЕР КВІ ТРА ЧЕР ЛИП СЕР ВЕР ЖОВ ЛИС ГРУ').split(' ')['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(m)])
  .replace(/ EARTH DAYS/,k?' земных суток':' земних діб').replace(/ DAYS? ДО /,k?' сут. ДО ':' д. ДО ')
  .replace('TANKER','ТАНКЕР').replace('MISSION DATA',k?'ДАННЫЕ МИССИИ':'ДАНІ МІСІЇ').replace(' OF 6',k?' ИЗ 6':' ІЗ 6')
  .replace('KOROLEV',k?'КОРОЛЁВ':'КОРОЛЬОВ').replace('SOL ','СОЛ ').replaceAll(' m/s',' м/с').replaceAll('km/s','км/с').replaceAll(' km',' км').replace(/ t\b/g,' т').replace(/(\d)\.(\d)/g,'$1,$2')

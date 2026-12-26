@@ -1,10 +1,10 @@
 const capture=new Image();capture.src='catch.jpg'
-const lengthSec=195,orange='#ff9963',events=[0,160,B,710,Z]
-const mapTime=[[0,0],[8,3],[32,3],[39,10],[55,26],[65,36.4],[68.23,37],[83,37],[91,44],[92,45],[101,58],[108,60]]
+const lengthSec=161,orange='#ff9963',events=[0,160,B]
+const mapTime=[[0,0],[8,3],[32,3],[39,10],[55,26],[65,36.4],[68.23,37],[83,37],[91,40]]
 function filmClock(t){
  let i=1;while(i<mapTime.length-1&&t>mapTime[i][0])i++
  let [a,b]=mapTime[i-1],[e,f]=mapTime[i],p=cl((t-a)/(e-a))
- if(a===83)return convert(mix(B,710,p),1)
+ if(a===83)return convert(mix(B,Z,p),1)
  return mix(b,f,p)
 }
 function prep(t){
@@ -57,25 +57,6 @@ function upgrade(t){
  if(g)calendar(filmClock(t))
  const p=f*(1-g)
  if(p)tr(0,0,1,()=>{c.drawImage(sky,0,0);full(()=>learn(38.5+Math.max(0,Math.min(7.999,t-83))))},0,p)
-}
-function groundWork(t){
- let k=cl((t-92)/9)
- tr(960,734,1,()=>{
- for(let j=-2;j<=2;j++)tr(j*83,0,.38-.037*Math.abs(j),()=>bot(0,0,0,1,1,j===0?.84:0,t*13))
- txt('SECOND MISSION',0,104,29,green)
- },0,step(t,91.2,91.55)*(1-step(t,93,93.5)))
- tr(960,735,1,()=>{
- box(-233,-113,466,228,'#142338',19,gray,2);c.clip()
- tr(-233,-113,.244,()=>{c.drawImage(snow,0,-157);tr(274,332,.65,()=>ship(26,true))
- for(let j=0;j<1+Math.floor(k*3);j++){
- let x=441+j*238
- poly([[x,630],[x+198,630],[x+211,720],[x-20,720]],'#19376b',blue,3)
- for(let i=0;i<6;i++)line([[x+i*33,630],[x-20+i*38,720]],blue,2)}
- for(let i=0;i<32*k;i++)trace(466+i*27,602+(i%2)*6,i%2?1:-1)
- tr(470+840*k,515,.55,()=>bot(sin(k*32*pi),0,0,1,1,0,0,1))
- })
- txt('KOROLEV   /   SOL '+Math.floor(1+(convert(filmClock(t),0)-B)/1.02749125),0,-83,19,white)
- },0,step(t,93.3,93.9)*(1-step(t,99,100)))
 }
 let time=0,play=!location.search.includes('render'),last=0,scrub=false,ac
 function sound(a,t){

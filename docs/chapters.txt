@@ -83,29 +83,9 @@ title=Mission data
 TIMEBASE=1/1000
 START=140000
 END=153000
-title=30 days to learn
+title=Flight data analysis
 [CHAPTER]
 TIMEBASE=1/1000
 START=153000
-END=165000
-title=Data comparison
-[CHAPTER]
-TIMEBASE=1/1000
-START=165000
-END=179000
-title=Second departure
-[CHAPTER]
-TIMEBASE=1/1000
-START=179000
-END=184000
-title=Second arrival
-[CHAPTER]
-TIMEBASE=1/1000
-START=184000
-END=189000
-title=Mission dates
-[CHAPTER]
-TIMEBASE=1/1000
-START=189000
-END=195000
-title=Test windows
+END=161000
+title=Mission summary

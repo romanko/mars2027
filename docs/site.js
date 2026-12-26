@@ -28,7 +28,6 @@ const phases=[
  'Equipment deployment|Розгортання обладнання|Развёртывание оборудования',
  'Optimus operations|Робота Optimus|Работа Optimus',
  'Experiment data return|Передача результатів|Передача результатов',
- 'Next expedition|Наступна експедиція|Следующая экспедиция'
 ]
 const film=$('#film'),calendar=$('#calendar'),slider=$('input')
 const movie=()=>film.contentWindow.player,model=()=>calendar.contentWindow.player
@@ -40,7 +39,7 @@ label('#orbit','Calendar|Календар|Календарь')
 label('#down','Timeline ↓|Циклограма ↓|Циклограмма ↓')
 label('#back','↑ View|↑ Візуалізація|↑ Визуализация')
 label('h1','Mission timeline|Циклограма місії|Циклограмма миссии')
-label('#intro','Proposed flight • '+operations.length+' operations in 15 phases. Expand a row for the test objective and a related scene.|Сценарій місії • '+operations.length+' операцій у 15 етапах. Розгорніть рядок, щоб побачити мету перевірки й пов’язаний кадр.|Сценарий миссии • '+operations.length+' операций в 15 этапах. Раскройте строку, чтобы увидеть цель проверки и связанный кадр.')
+label('#intro','Proposed flight • '+operations.length+' operations in 14 phases. Expand a row for the test objective and a related scene.|Сценарій місії • '+operations.length+' операцій у 14 етапах. Розгорніть рядок, щоб побачити мету перевірки й пов’язаний кадр.|Сценарий миссии • '+operations.length+' операций в 14 этапах. Раскройте строку, чтобы увидеть цель проверки и связанный кадр.')
 label('#legend','T · Earth departure   /   E · first entry   /   L · touchdown   /   # · sequence only, time open|T · відліт від Землі   /   E · перший вхід   /   L · посадка   /   # · номер операції, час не визначено|T · отлёт от Земли   /   E · первый вход   /   L · посадка   /   # · номер операции, время не определено')
 label('aside','Flight model v2.2 · One Optimus, three Starlinks, two containers. Landing mass 205.44 t less 177.11 t dry leaves 28.33 t of propellant before extra corrections or flip maneuvers.|Модель v2.2 · Один Optimus, три Starlink, два контейнери. Посадкова маса 205,44 т мінус суха маса 177,11 т дає 28,33 т палива. Додаткові корекції та розворот не враховані.|Модель v2.2 · Один Optimus, три Starlink, два контейнера. Посадочная масса 205,44 т минус сухая масса 177,11 т даёт 28,33 т топлива. Дополнительные коррекции и разворот не учтены.')
 const repo='https://github.com/romanko/mars2027'
@@ -135,15 +134,15 @@ function metrics(s){
   case 'orbit':return [['apo',fmt(57478)+km],['next',fmt(s.remaining,2)+tr(' h| год| ч')],['entry',fmt(4.8,2)+km+seconds]]
   case 'burn':return [['start',fmt(1.99,2)+km],['speed','557'+tr(' m| м| м')+seconds],['burn',fmt(41.02,2)+ton]]
   case 'surface':return [['sol','SOL '+s.sol],['mass',fmt(205.44,2)+ton],['fuel',fmt(28.33,2)+ton]]
-  default:return [['day',(s.kind==='second'?'02':'01')+' / '+s.days],['range',fmt(s.distance,1)+tr(' M km| млн км| млн км')],
-    s.kind==='second'?['arrival','14.10.2029']:s.kind==='brake'?['entry',fmt(7.60,2)+km+seconds]:['coast',fmt(379.5,1)+ton]]
+  default:return [['day',String(s.days)],['range',fmt(s.distance,1)+tr(' M km| млн км| млн км')],
+    s.kind==='brake'?['entry',fmt(7.60,2)+km+seconds]:['coast',fmt(379.5,1)+ton]]
  }
 }
 let last=''
 function sync(){
  const m=mapMode?model():movie()
  if(!m?.sample)return
- if(!mapMode&&m.position>=184){
+ if(!mapMode&&m.position>=153){
   if(last!=='summary'){
    $('#stats').innerHTML='<a href="#review" style="grid-column:1/-1">'+tr('Preflight review ↓|Перевірки перед стартом ↓|Проверки перед стартом ↓')+'</a>'
    last='summary'

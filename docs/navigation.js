@@ -3,7 +3,7 @@ const picker=document.createElement('dialog')
 picker.setAttribute('aria-label',L('Chapters'))
 document.body.append(picker)
 const stamp=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')
-picker.innerHTML='<header>'+L('Mars-2027')+'   /   '+L('Chapters')+' <small>M · Esc</small></header><nav></nav><footer><output></output><input aria-label="'+L('Playback position')+'" type="range" min="0" max="195" step=".1"><button>▶ '+L('Play')+'</button></footer>'
+picker.innerHTML='<header>'+L('Mars-2027')+'   /   '+L('Chapters')+' <small>M · Esc</small></header><nav></nav><footer><output></output><input aria-label="'+L('Playback position')+'" type="range" min="0" max="161" step=".1"><button>▶ '+L('Play')+'</button></footer>'
 let prior=false
 const range=picker.querySelector('input'),clock=picker.querySelector('output')
 const items=chapters.map(([at,title],i)=>{
@@ -15,7 +15,7 @@ const items=chapters.map(([at,title],i)=>{
 })
 function syncPicker(){
  clock.textContent=stamp(time);range.value=time
- items.forEach((el,i)=>el.classList.toggle('now',time>=chapters[i][0]&&time<(chapters[i+1]?.[0]??196)))
+ items.forEach((el,i)=>el.classList.toggle('now',time>=chapters[i][0]&&time<(chapters[i+1]?.[0]??162)))
 }
 function choose(){
  if(picker.open){picker.close();return}
@@ -35,6 +35,6 @@ document.getElementById('menu').onclick=choose
 control.onclick=()=>{pause();control.blur()}
 document.getElementById('expand').onclick=()=>C.requestFullscreen()
 setInterval(()=>{
- control.textContent=L(play?'Pause':time>=195?'Replay':'Play')
- document.getElementById('timer').textContent=stamp(time)+' / 03:15'
+ control.textContent=L(play?'Pause':time>=lengthSec?'Replay':'Play')
+ document.getElementById('timer').textContent=stamp(time)+' / 02:41'
 },200)

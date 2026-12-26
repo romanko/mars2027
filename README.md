@@ -1,21 +1,20 @@
 # Mars-2027 · v2.5
 
-Engineering review of a proposed robotic Mars precursor mission. Compare model predictions with the measurements required before the next departure.
+Engineering review of a proposed robotic Mars precursor mission. Compare model predictions with the measurements required for future missions.
 
-[Interactive presentation](https://romanko.github.io/mars2027/) · [60 operations](https://romanko.github.io/mars2027/#timeline) · [Preflight review](https://romanko.github.io/mars2027/#review)
+[Interactive presentation](https://romanko.github.io/mars2027/) · [56 operations](https://romanko.github.io/mars2027/#timeline) · [Preflight review](https://romanko.github.io/mars2027/#review)
 
 ## Mission scenario
 
-One ship carries a robot and three proposed relay spacecraft. The goal is to return data on cryogenic storage, communications, entry, relay deployment, landing and surface operations before the next departure.
+One ship carries a robot and three proposed relay spacecraft. The goal is to return data on cryogenic storage, communications, entry, relay deployment, landing and surface operations for future missions.
 
 | Scenario milestone | Date |
 | --- | --- |
 | Depart Earth orbit | May 31, 2027 |
 | Reach Mars after 518 days | October 30, 2028 |
 | Land near Korolev | November 1, 2028 |
-| Proposed fleet departure | December 1, 2028 |
 
-These are modeled dates and capabilities. SpaceX and NASA have not endorsed this independent proposal. Shared Artemis transfers are hypothetical. The 30-day interval would constrain what could be changed before fleet departure.
+These are modeled dates and capabilities. SpaceX and NASA have not endorsed this independent proposal. Shared Artemis transfers are hypothetical.
 
 The 1,600 t target assumes 50 t already onboard and up to 150 t per transfer before 5% losses. Eleven tanker flights are required. Nine additional flights would suffice only if two full demonstration transfers were available without reducing lunar reserves.
 
@@ -23,13 +22,13 @@ The 1,600 t target assumes 50 t already onboard and up to 150 t per transfer bef
 
 ## Mission timeline
 
-Choose English, Ukrainian or Russian. The presentation and 60 operations in 15 phases share the simplified v2.2 profile (one Optimus, three Starlinks and two containers). Use one viewer to switch between the film and the orbital calendar. Expand any operation to inspect its test objective and jump to a related scene. Scene times are editorial cues, separate from the mission clock. Earth ranges are projected onto the ecliptic. The timeline is compressed and playback speed varies. Refueling dates are unspecified. The second trajectory stops at arrival, with no second landing modeled.
+Choose English, Ukrainian or Russian. The presentation and 56 operations in 14 phases share the simplified v2.2 profile (one Optimus, three Starlinks and two containers). Use one viewer to switch between the film and the orbital calendar. Expand any operation to inspect its test objective and jump to a related scene. Scene times are editorial cues, separate from the mission clock. Earth ranges are projected onto the ecliptic. The timeline is compressed and playback speed varies. Refueling dates are unspecified.
 
 [Atmospheric profiles (CSV)](docs/profile.csv) · [Ukrainian](https://romanko.github.io/mars2027/?lang=uk#timeline) · [Russian](https://romanko.github.io/mars2027/?lang=ru#timeline)
 
 ## Explore
 
-Click the scene or press Space to pause and resume. Select a date on the bottom timeline. M opens the 22 chapters, Esc closes them, the arrow keys move one second and Shift plus an arrow moves a tenth of a second. F opens fullscreen.
+Click the scene or press Space to pause and resume. Select a date on the bottom timeline. M opens the 18 chapters, Esc closes them, the arrow keys move one second and Shift plus an arrow moves a tenth of a second. F opens fullscreen.
 
 To run locally, serve the docs directory with a static web server, for example `python3 -m http.server 8000 --directory docs`. The animation uses precomputed trajectories. The CSV contains simulation outputs, not flight telemetry.
 

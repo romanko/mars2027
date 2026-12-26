@@ -377,8 +377,8 @@ tr(278,541,1,()=>sphere(190,30+u*.55,B))
 label('MARS',278,791,27,red,'center')
 let a=[395,427],b=[635,355+22*sin(u)],z=[794,489]
 pulse(a,[478,365],u,yellow);sat(478,365,.15,1.95);label('SL2',453,317,21,blue);pulse([478,365],b,u,blue);pulse(b,z,u,blue);glow(...z,82,'#76ceff66');dot(...z,39,'#3286bf');dot(783,479,15,'#83cda1');label('EARTH',794,554,22,blue,'center');sat(...b,-.36,3.9);label('SL1',b[0]+113,b[1]-8,25,yellow,'center')
-label('FLIGHT DATA    /    NEXT STARSHIP',120,132,32,blue)
-label('30-day analysis window',115,217,66)
+label('Flight data analysis',120,132,32,blue)
+label('Model verification',115,217,66)
 tr(1555,535,.87,()=>ship(26))
 let list=[['Entry heating','Adjust guidance',-304],['Ice contact','Revise the rods',414],['Solar output','Size the solar film',-171],['Robot motion','Update software',-234]]
 for(let [i,[v,q,h]] of list.entries()){
@@ -396,5 +396,5 @@ poly([[0,0],[W,0],[W+49,83],[-49,83]],'#154677',blue,3)
 for(let n=1;n<10;n++)line([[n*W/10,0],[n*(W+98)/10-49,83]],blue,1.5)
 label('SURFACE POWER',W/2,126,24,blue,'center')})}
 }}
-label('Validate updates during cruise',116,948,37,white)
+label('Compare measurements with predictions',116,948,37,white)
 }

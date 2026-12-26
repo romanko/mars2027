@@ -2,10 +2,10 @@
 let selectedTest=0
 const tests=[
  [8,1],[11,11],[15,13],[20,15],[27,12],[34,7],[39,2],
- [46,4],[51,5],[57,6],[63,17],[67,18],[70,20],[76,25],
+ [46,4],[51,5],[57,6],[63,17],[67,18],[70,20],[73,21],[76,25],
  [81,27],[86,29],[89,32],[94,34],[97,36],[104,39],
- [110,43],[114,46],[121,51],[127,52],[137,54],
- [146,56],[153,57],[165,58],[169,59],[178,60]
+ [110,43],[114,46],[117,47],[121,51],[127,52],[131,53],[137,54],
+ [143,55],[148,56]
 ]
 const langIndex=['en','uk','ru'].indexOf(locale)
 const words=s=>s.split('|')[langIndex]||s.split('|')[0]
@@ -29,7 +29,7 @@ function wrapped(value,x,y,width){
 function captionBand(s,d){
  box(0,900,1920,180,'#06101b')
  line([[0,901],[1920,901]],'#32526c',2)
- if(selectedTest||(s>=8&&s<184)){
+ if(selectedTest||(s>=8&&s<153)){
   const id=selectedTest||tests.findLast(([at])=>s>=at)[1],op=operations[id-1]
   const code=op[2]==='—'?'':('   ·   '+op[2].replace(' s',words(' s| с| с')))
   reviewText(words('TEST|ПЕРЕВІРКА|ПРОВЕРКА')+' '+pad(id)+code,66,938,24,570,blue)
@@ -41,7 +41,7 @@ function captionBand(s,d){
  }
  const x=v=>106+1708*cl(v/Z)
  line([[106,1036],[1814,1036]],'#516479',4)
- for(let j=0;j<4;j++){
+ for(let j=0;j<events.length-1;j++){
   const a=events[j],b=events[j+1]
   if(d>a)line([[x(a),1036],[x(Math.min(d,b)),1036]],[gray,yellow,orange,green][j],5)
  }
@@ -67,9 +67,9 @@ function summaryCard(){
  const rows=[
  ['Earth departure|Відліт від Землі|Отлёт от Земли','31.05.2027'],
  ['Target landing date|Цільова дата посадки|Целевая дата посадки','01.11.2028'],
- ['Next departure|Наступний відліт|Следующий отлёт','01.12.2028'],
- ['Surface test window|Час на випробування на поверхні|Время на испытания на поверхности',words('30 days|30 діб|30 суток')],
- ['Second transfer · software updates|Другий переліт · оновлення ПЗ|Второй перелёт · обновления ПО',words('317 days|317 діб|317 суток')]
+ ['Cruise to first entry|Переліт до першого входу|Перелёт до первого входа',words('518 days|518 діб|518 суток')],
+ ['Modeled propellant at landing|Розрахунковий залишок палива|Расчётный остаток топлива',words('28.33 t|28,33 т|28,33 т')],
+ ['Data sets for Earth|Набори даних для Землі|Наборы данных для Земли','6']
  ]
  rows.forEach(([title,v],j)=>{
   const y=230+106*j
@@ -77,5 +77,5 @@ function summaryCard(){
   reviewText(v,1720,y,41,425,blue,'right')
   line([[200,y+54],[1720,y+54]],'#2b4154',2)
  })
- reviewText(words('Goal: return Mars data before the next departure|Мета — отримати дані з Марса до наступного відльоту|Цель — получить данные с Марса до следующего отлёта'),200,800,43,1550,yellow)
+ reviewText(words('Goal: verify receipt of flight and surface data on Earth|Мета — підтвердити отримання на Землі даних польоту й роботи на поверхні|Цель — подтвердить получение на Земле данных полёта и работы на поверхности'),200,800,43,1550,yellow)
 }

@@ -1,5 +1,5 @@
 const C=document.querySelector('canvas'),c=C.getContext('2d',{willReadFrequently:true}),pi=Math.PI,tau=2*pi,rad=pi/180,{cos,sin,atan2,hypot}=Math,cl=x=>Math.min(1,Math.max(0,x)),smooth=x=>cl(x)**2*(3-2*cl(x)),mix=(a,b,x)=>a+(b-a)*x
-const blue='#76ceff',red='#ff946e',yellow='#ffda51',green='#53edaa',white='#e7f2ff',gray='#8fabc5',dark='#040b17',ships=[yellow,green],F=data.f,A=F[0].end,B=A+48.4677975/24+(374.76742+692.034)/86400,Z=F[1].end
+const blue='#76ceff',red='#ff946e',yellow='#ffda51',green='#53edaa',white='#e7f2ff',gray='#8fabc5',dark='#040b17',ships=[yellow,green],F=data.f,A=F[0].end,B=A+48.4677975/24+(374.76742+692.034)/86400,Z=B+1
 const base=Date.UTC(2026,11,22),day=86400000,months='JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' '),pad=n=>String(n).padStart(2,'0')
 const point=(arr,k)=>{k=Math.max(0,Math.min(arr.length-1,k));let i=Math.floor(k);return arr[i].map((x,j)=>mix(x,(arr[i+1]||arr[i])[j],k-i))}
 const planet=(d,m)=>point(m?data.m:data.e,d+750),lon=p=>(atan2(-p[1],p[0])/rad+360)%360
@@ -8,7 +8,7 @@ const dateStr=(d,m=false)=>{let t=new Date(base+Math.floor(d+1e-8)*day)
  let ls=(lon(planet(d,true))-lon(planet(604,true))+360)%360
  let ref=new Date(Date.UTC(2027,2,20)+Math.floor(ls*365/360)*day)
  return months[ref.getUTCMonth()]+' '+pad(ref.getUTCDate())+', '+(d<604?39:40)}
-const stops=[[0,0],[3,160],[6,163],[10,620],[14,676],[16,677],[19,A],[24,A+374.76742/86400],[27,A+.5],[29,A+1.014],[32,A+1.65],[34,A+(374.76742+48.4677975*3600)/86400],[36.4,A+(374.76742+48.4677975*3600+668.4)/86400],[37,B],[40,B+1],[44,F[1].start],[45,F[1].start],[58,Z],[60,Z]]
+const stops=[[0,0],[3,160],[6,163],[10,620],[14,676],[16,677],[19,A],[24,A+374.76742/86400],[27,A+.5],[29,A+1.014],[32,A+1.65],[34,A+(374.76742+48.4677975*3600)/86400],[36.4,A+(374.76742+48.4677975*3600+668.4)/86400],[37,B],[40,Z]]
 function convert(v,k){let i=1;while(i<stops.length-1&&v>stops[i][k])i++;let a=stops[i-1],b=stops[i];return mix(a[1-k],b[1-k],cl((v-a[k])/(b[k]-a[k]||1)))}
 function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
 function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');dot(x,y,r,g)}
@@ -23,7 +23,7 @@ for(let i=0;i<4200;i++){let x=rnd()*1920,y=rnd()*1080,r=rnd()**5;dot(x,y,.34+r*1
 const sky=layer(1920,1080);sky.getContext('2d',{willReadFrequently:true}).drawImage(C,0,0);c.clearRect(0,0,1920,1080)
 let logo=new Image();logo.src='galaxy.png'
 const xy=(j,p)=>[465+j*990+p[0]*209,474+p[1]*209]
-for(let j of [0,1]){
+for(let j of [0]){
  let [x,y]=xy(j,[0,0]);glow(x,y,285,'#174b7842')
  for(let m of [false,true]){
  let col=m?red:blue,orb=m?data.m:data.e
@@ -61,7 +61,7 @@ function panel(j,d,t){
  let ends=[at(0),at(n)]
  for(let [i,[a,b]] of ends.entries()){
  dot(a,b,6,col)
- let X=a+(j?99:-64),Y=b+(i?(j?52:-45):(j?-9:-45))
+ let X=a+(j?99:-64),Y=b+(i?-45:-102)
  line([[a,b],[X,Y]],col+'aa',1.5)
  dates(i?(j?Z:B):f.start,X+(j?6:-6),Y-14,22,j?'left':'right')
  }
@@ -81,7 +81,7 @@ function panel(j,d,t){
  dot(mix(mars[0],earth[0],p),mix(mars[1],earth[1],p),4,white)
  }
  let center=xy(j,[0,0])[0]
- txt(j?'02   /   '+n+' D':'01   /   518 D + 48 H',center,832,26,col)
+ txt('518 D + 48 H',center,832,26,col)
 }
 // Equirectangular Mars texture, Solar System Scope / CC BY 4.0.
 const globe=layer(320,320),gc=globe.getContext('2d',{willReadFrequently:true}),pix=gc.createImageData(320,320)
@@ -194,10 +194,7 @@ function center(t,d){
  if(t>=37){
  let elapsed=Math.max(0,Math.floor(d)-Math.floor(B))
  txt('+'+elapsed+' EARTH DAYS',0,246,19,yellow)
- if(t<44)txt((710-Math.floor(d))+(710-Math.floor(d)===1?' DAY':' DAYS')+' TO LAUNCH 02',0,279,16,green)
- if(t>=44&&t<47)txt('LAUNCH 02   /   DEC 01',0,279,16,green)
  }
- if(t>56){let x=mix(196,111,smooth((t-56)/2));craft(x,65,pi+.35,green);txt(t<58?'5.90 km/s':'ARRIVAL 02',0,279,19,green)}
  }
  }else{
  let fly=cl((t-16)/6),curve=p=>[-187+370*p,-120-47*p+150*(p-.46)**2]
@@ -258,14 +255,14 @@ function zoom(t){return smooth((t-14)/2)*(1-smooth((t-39)/4))}
 function calendar(t,quiet=false){
  let d=convert(t,0),f=zoom(t),s=1-.34*f
  c.fillStyle=dark;c.fillRect(0,0,1920,1080);c.drawImage(sky,0,0)
- for(let j=0;j<2;j++){
- let x=465+990*j
- c.save();c.translate(x+(j?147:-147)*f,474);c.scale(s,s);c.translate(-x,-474)
+ {
+ const j=0,x=465
+ c.save();c.translate(x-147*f+495*(1-smooth((t-8)/2)),474);c.scale(s,s);c.translate(-x,-474)
  c.drawImage(bg,j*960,0,960,1080,j*960,0,960,1080);panel(j,d,t);c.restore()
  }
  
  if(!quiet)center(t,d)
  if(t>3&&t<9){
- c.save();c.globalAlpha=smooth(t-3)*(1-smooth(t-8));c.translate(960,260)
+ c.save();c.globalAlpha=smooth(t-3)*(1-smooth(t-8));c.translate(1550,260)
  let p=smooth((t-3)/2);line([[-36,0],[25+64*p,0]],white,2);craft(-67,0,pi,yellow,1.65);sat(32+64*p,0,0,.7+1.2*p);txt('SL1   /   POWER LINK',0,64,18,white);c.restore()}
 }
