@@ -120,6 +120,10 @@ tr(-(pose.pitch||0)*12,-157+(pose.pitch||0)*12,1,()=>{
 box(-26,-35,52,69,grad(-26,0,26,0,'#bbbbbd','#252a32','#0b1019'),23)
 if(pose.back)return; c.translate(0,(pose.pitch||0)*7);box(-25,-33,48,59,grad(-24,-28,14,19,'#555e6a','#020309','#090d13'),22,'#8d8d85',1)
 line([[-19,-15],[-17,-22],[-10,-27],[-4,-28]],'#ddeaff88',1.8)
+tr(0,0,1,()=>{
+dot(-9,-6,2.3,white);dot(9,-7,2.3,white)
+c.beginPath();c.moveTo(-10,5);c.quadraticCurveTo(1,17,12,3);c.strokeStyle=white;c.lineWidth=3;c.stroke()
+},0,smile)
 },-.155*wave-.41*(pose.pitch||0))
 for(let s of [-1,1]){
 let a=[s*47,-98],b=[s*57+reach*29,-33-25*fold],d=[s*(51-40*fold)+reach*50,25-92*fold+reach*9]

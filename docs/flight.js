@@ -53,6 +53,12 @@ function craft(x,y,angle,col,scale=1){
  c.fillStyle=g;c.beginPath();c.moveTo(-19,-4.5);c.lineTo(8,-4.5);c.quadraticCurveTo(16,-4.5,23,0);c.quadraticCurveTo(16,4.5,8,4.5);c.lineTo(-19,4.5);c.closePath();c.stroke();c.fill();c.fillStyle=col;c.fillRect(-18,-4,4,8);c.restore()
 }
 function sat(x,y,ang=0,s=1){c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);c.fillStyle=white;c.fillRect(-4,-4,8,8);for(let j of [-1,1]){c.fillStyle='#8db9f7';c.fillRect(j*10-5,-3,10,6)}c.restore()}
+// Illustrative burn cues on the time-compressed trajectory.
+function retroCue(t){
+ const u=(t-10)/4
+ return {spin:pi*(smooth(u/.27)-smooth((u-.75)/.25)),
+         fire:smooth((u-.27)/.07)*(1-smooth((u-.66)/.09))}
+}
 function panel(j,d,t){
  let f=F[j],col=ships[j],k=d-f.start,n=f.end-f.start,u=cl(k/n),P=q=>xy(j,q),at=a=>P(point(f.path,a)),[x,y]=at(k),[x0,y0]=at(k-.5),[x1,y1]=at(k+.5)
  if(k>=0)line([...f.path.slice(0,Math.floor(n*u)+1).map(P),[x,y]],col,3.7)
@@ -73,7 +79,9 @@ function panel(j,d,t){
  c.restore()} 
  line([...pts,a],white+'88',1.6,[4,5]);sat(...a,.3,.75);if(d>A+40)txt('SL1',a[0]+22,a[1],15,white,'left')}
  if(k>=0&&k<n){
- craft(x,y,atan2(y1-y0,x1-x0),col)
+ const {spin,fire}=retroCue(t)
+ const launch=smooth((t-3)/.15)*(1-smooth((t-4.25)/.45))
+ engine(x,y,atan2(y1-y0,x1-x0)+spin,1.55*(launch+fire),col,1.15)
  if(!j&&t<10){line([[x,y],[x-26,y+20]],white,1);sat(x-26,y+20,.3,.65)}
  }else if(k>=n){dot(...mars,6,col);glow(...mars,20,col+'66')}
  if(!j&&d>B+5&&d<B+30){
@@ -161,7 +169,7 @@ function heatChart(t){
 function center(t,d){
  if(t<10)return
  if(t<14){
- let u=(t-10)/4,h=smooth(u),spin=pi*smooth(u/.27)-pi*smooth((u-.75)/.25),fire=smooth((u-.24)/.1)*(1-smooth((u-.66)/.09))
+ let u=(t-10)/4,h=smooth(u),{spin,fire}=retroCue(t)
  c.save();c.globalAlpha=smooth(u/.09)*smooth((1-u)/.1);c.translate(960,285)
  txt('STARSHIP   /   RETROBURN',0,-128,21,white)
  line([[-119,-61],[112,-61]],yellow,2);line([[102,-69],[114,-61],[102,-53]],yellow,2)
