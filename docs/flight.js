@@ -238,6 +238,10 @@ function center(t,d){
  txt('SAME EXIT SPEED   /   4.80 km/s',0,253,15,blue)
  }else if(t<24){
  heatChart(t)
+ }else if(t>=36.4){
+ txt('IGNITION   /   1.99 km',0,162,21,yellow)
+ txt('557 m/s',0,199,24,white)
+ txt('Δv  625 m/s',0,236,19,blue)
  }else if(t>=34){
  txt('PEAK HEAT FLUX   /   kW/m²',0,193,15,white)
  txt('MARS  157.5',-8,222,21,'#ff625c','right',760)

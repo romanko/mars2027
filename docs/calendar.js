@@ -7,16 +7,25 @@ function scale(d){
  for(let [j,[a,b]] of [[160,B],[710,Z]].entries()){
  line([[X(a),y],[X(b),y]],ships[j],5)
  for(let [k,v] of [a,b].entries()){
- let x=X(v),side=k?-1:1
+ let x=X(v)
  dot(x,y,8,ships[j])
  }}
  for(let i=0;i<3;i++)txt(2027+i,X((Date.UTC(2027+i,0,1)-base)/day),1028,20,gray);let z=Math.max(120,Math.min(1800,x))
  if(timingLabel(d))dates(d,Math.min(z-140,1600),891,26);line([[z,944],[x,y-8]],white,1.7);dot(x,y,8,white);dot(x,y,4,d>=710?green:d>=160&&d<=B?yellow:dark)
 }
-function zoom(t){return smooth((t-14)/2)*(1-smooth((t-39)/4))}
+
 
 function draw(t){
- calendar(t)
+ const focus=zoom(t)
+ calendar(t,true)
+ if(focus){
+  c.fillStyle='rgba(2,5,9,'+(.84*focus)+')'
+  c.fillRect(0,0,1920,870)
+ }
+ c.save()
+ c.translate(960,390);c.scale(1+.16*focus,1+.16*focus);c.translate(-960,-390)
+ center(t,convert(t,0))
+ c.restore()
  scale(convert(t,0))
  if(logo.naturalWidth)c.drawImage(logo,1757,20,139,127)
 }

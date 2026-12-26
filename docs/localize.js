@@ -790,7 +790,7 @@ function L(value){
  return s.replace('48 h 28 min',k?'48 ч 28 мин':'48 год 28 хв').replace(' TO LAUNCH 02',k?' ДО СТАРТА 02':' ДО СТАРТУ 02').replace('LEARN. FIX. UPGRADE.',k?'ИЗУЧИТЬ. ИСПРАВИТЬ. УЛУЧШИТЬ.':'ВИВЧИТИ. ВИПРАВИТИ. ПОКРАЩИТИ.').replace(/30 D(AYS)? /,k?'30 ДНЕЙ ':'30 ДНІВ ').replace(' EARTH DAYS LATER',k?' суток спустя':' діб потому').replace(' / flight',' / рейс').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,m=>(k?'ЯНВ ФЕВ МАР АПР МАЙ ИЮН ИЮЛ АВГ СЕН ОКТ НОЯ ДЕК':'СІЧ ЛЮТ БЕР КВІ ТРА ЧЕР ЛИП СЕР ВЕР ЖОВ ЛИС ГРУ').split(' ')['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(m)])
  .replace(/ EARTH DAYS/,k?' земных суток':' земних діб').replace(/ DAYS? ДО /,k?' сут. ДО ':' д. ДО ')
  .replace('TANKER','ТАНКЕР').replace('MISSION DATA',k?'ДАННЫЕ МИССИИ':'ДАНІ МІСІЇ').replace(' OF 6',k?' ИЗ 6':' ІЗ 6')
- .replace('KOROLEV',k?'КОРОЛЁВ':'КОРОЛЬОВ').replace('SOL ','СОЛ ').replaceAll('km/s','км/с').replaceAll(' km',' км').replace(/ t\b/g,' т').replace(/(\d)\.(\d)/g,'$1,$2')
+ .replace('KOROLEV',k?'КОРОЛЁВ':'КОРОЛЬОВ').replace('SOL ','СОЛ ').replaceAll(' m/s',' м/с').replaceAll('km/s','км/с').replaceAll(' km',' км').replace(/ t\b/g,' т').replace(/(\d)\.(\d)/g,'$1,$2')
 }
 function paint(ctx,value,x,y,outline=false){
  const text=L(value),limit=Math.max(ctx.measureText(String(value)).width*1.12,1)

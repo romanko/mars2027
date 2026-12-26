@@ -1,10 +1,10 @@
-# Mars-2027
+# Mars-2027 · v2.4
 
 **Could the Starship receiving propellant in a lunar refueling test scout Mars before the fleet leaves?**
 
-[Mission timeline](https://romanko.github.io/just-send-one/#timeline) · [Launch the interactive mission](https://romanko.github.io/just-send-one/) · [Full film (3:15)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.mp4) · [Short film (2:19)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2-X-139s.mp4) · [Offline HTML](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.html)
+[Mission timeline](https://romanko.github.io/mars2027/#timeline) · [Launch the interactive mission](https://romanko.github.io/mars2027/) · [Full film (3:15)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.mp4) · [Short film (2:19)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2-X-139s.mp4) · [Offline HTML](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.html)
 
-[![Mission storyboard](review.jpg)](https://romanko.github.io/just-send-one/)
+[![Mission storyboard](review.jpg)](https://romanko.github.io/mars2027/)
 
 ## Mission scenario
 
@@ -25,9 +25,9 @@ The 1,600 t target assumes 50 t already onboard and up to 150 t per transfer bef
 
 ## Mission timeline
 
-Choose English, Ukrainian or Russian. The presentation and the 15 operations share the simplified v2.2 profile (one Optimus, three Starlinks and two containers). The two views pause when switching sections. Select an operation to inspect the corresponding phase or drag the calendar slider. The timeline is compressed and playback speed varies. Refueling dates are unspecified. The second trajectory stops at arrival, with no second landing modeled.
+Choose English, Ukrainian or Russian. The presentation and 60 operations in 15 phases share the simplified v2.2 profile (one Optimus, three Starlinks and two containers). Use one viewer to switch between the film and the orbital calendar. Expand any operation to inspect its test objective and jump to a related scene. Scene times are editorial cues, separate from the mission clock. Earth ranges are projected onto the ecliptic. The timeline is compressed and playback speed varies. Refueling dates are unspecified. The second trajectory stops at arrival, with no second landing modeled.
 
-[Atmospheric profiles (CSV)](docs/profile.csv) · [Ukrainian](https://romanko.github.io/just-send-one/?lang=uk#timeline) · [Russian](https://romanko.github.io/just-send-one/?lang=ru#timeline)
+[Atmospheric profiles (CSV)](docs/profile.csv) · [Ukrainian](https://romanko.github.io/mars2027/?lang=uk#timeline) · [Russian](https://romanko.github.io/mars2027/?lang=ru#timeline)
 
 ## Explore
 
