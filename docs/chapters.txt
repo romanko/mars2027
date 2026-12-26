@@ -3,12 +3,12 @@
 TIMEBASE=1/1000
 START=0
 END=8000
-title=A message from Mars
+title=Mission objective
 [CHAPTER]
 TIMEBASE=1/1000
 START=8000
 END=11000
-title=Catch and refuel
+title=Vehicle reuse
 [CHAPTER]
 TIMEBASE=1/1000
 START=11000
@@ -18,12 +18,12 @@ title=Artemis refueling tests
 TIMEBASE=1/1000
 START=27000
 END=34000
-title=The tanker question
+title=Tanker requirements
 [CHAPTER]
 TIMEBASE=1/1000
 START=34000
 END=46000
-title=One Starship
+title=Ship configuration
 [CHAPTER]
 TIMEBASE=1/1000
 START=46000
@@ -68,7 +68,7 @@ title=Korolev
 TIMEBASE=1/1000
 START=121000
 END=127000
-title=One small step
+title=Mobility on ice
 [CHAPTER]
 TIMEBASE=1/1000
 START=127000
@@ -88,24 +88,24 @@ title=30 days to learn
 TIMEBASE=1/1000
 START=153000
 END=165000
-title=Wait or send one?
+title=Data comparison
 [CHAPTER]
 TIMEBASE=1/1000
 START=165000
 END=179000
-title=Team Optimus
+title=Second departure
 [CHAPTER]
 TIMEBASE=1/1000
 START=179000
 END=184000
-title=347 days later
+title=Second arrival
 [CHAPTER]
 TIMEBASE=1/1000
 START=184000
 END=189000
-title=What is a window worth?
+title=Mission dates
 [CHAPTER]
 TIMEBASE=1/1000
 START=189000
 END=195000
-title=Just send one
+title=Test windows

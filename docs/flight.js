@@ -13,8 +13,8 @@ function convert(v,k){let i=1;while(i<stops.length-1&&v>stops[i][k])i++;let a=st
 function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
 function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');dot(x,y,r,g)}
 function line(points,col,w=1,dash=[]){c.beginPath();for(let p of points)c.lineTo(...p);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
-function txt(s,x,y,h,col=white,align='center',weight=600){c.font=weight+' '+h+'px system-ui';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.lineJoin='round';c.strokeStyle='#040a14db';c.lineWidth=h*.23;paint(c,s,x,y,true)}
-function dates(d,x,y,size=19,align='center'){let w=size*.85; if(align==='right')x-=w*12;x=Math.max(32,Math.min(1655,x));txt(dateStr(d),x,y,w,blue,'left');txt(dateStr(d,true),x+w*6.95,y,w,red,'left')}
+function txt(s,x,y,h,col=white,align='center',weight=600){c.font=weight+' '+h+'px system-ui';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.lineJoin='round';c.strokeStyle='#040a14db';c.lineWidth=h*.105;paint(c,s,x,y,true)}
+function dates(d,x,y,size=19,align='center'){let w=size*.96; if(align==='right')x-=w*12;x=Math.max(32,Math.min(1590,x));txt(dateStr(d),x,y,w,blue,'left');txt(dateStr(d,true),x+w*6.95,y,w,red,'left')}
 const labels=[];let seed=81;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
 function layer(w,h){let l=document.createElement('canvas');l.width=w;l.height=h;return l}
 c.fillStyle='#030812';c.fillRect(0,0,1920,1080)
@@ -81,7 +81,7 @@ function panel(j,d,t){
  dot(mix(mars[0],earth[0],p),mix(mars[1],earth[1],p),4,white)
  }
  let center=xy(j,[0,0])[0]
- txt(j?'02   /   '+n+' D':'01   /   518 D + 48 H',center,832,23,col)
+ txt(j?'02   /   '+n+' D':'01   /   518 D + 48 H',center,832,26,col)
 }
 // Equirectangular Mars texture, Solar System Scope / CC BY 4.0.
 const globe=layer(320,320),gc=globe.getContext('2d',{willReadFrequently:true}),pix=gc.createImageData(320,320)

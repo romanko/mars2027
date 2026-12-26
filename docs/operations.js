@@ -1,4 +1,4 @@
-// Mars-2027 v2.4 · v2.2 scout. Rows follow mission order, not the film edit.
+// Mars-2027 v2.5 · v2.2 scout. Rows follow mission order, not the film edit.
 // phase, film seconds, mission clock, titles (EN/UK/RU), checks (EN/UK/RU).
 // T = Earth departure, E = first atmospheric entry, L = touchdown.
 // Flight values use flight.csv (SL10.025), profile.csv and engineering.md.

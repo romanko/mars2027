@@ -13,10 +13,10 @@ function testFlight(s){
  const p=step(s,20.9,22.2)
  txt('ARTEMIS    /    ORBITAL REFUELING TESTS    ·    PROPOSAL',960,88,26,blue)
  if(s<21){
- txt(s<15.5?'Make the Mars ship the receiver.':'Two test flights. Nine more tankers.',960,182,65,white)
+ txt(s<15.5?'Mars Starship as propellant receiver':'Two shared flights + nine dedicated flights',960,182,50,white)
  }else{
- txt('Elon, where should the refueling test ship go',960,173,54,white)
- txt('when its tanks are full? :)',960,240,57,white)
+ txt('Post-transfer checks',960,173,54,white)
+ txt('Tank inventory and tanker clearance',960,240,57,white)
  }
  tr(0,0,1,()=>{
  glow(140,575,430,'#2381d599')
@@ -48,14 +48,14 @@ function testFlight(s){
  const path=Array.from({length:101},(_,k)=>{let t=k/100;return [1025+511*t,483+173*t+85*sin(pi*t)]})
  line(path.slice(0,1+Math.floor(100*p)),yellow,4)
  if(p)craft(...path[Math.floor(p*100)],-.14,yellow,1.15)
- tr(0,0,1,()=>txt('Send it to Mars. :)',933,774,78,yellow),0,step(s,23.4,24.2))
+ tr(0,0,1,()=>txt('Earth departure readiness',933,774,50,yellow),0,step(s,23.4,24.2))
  }
  },0,1-step(s,26.35,27))
 }
 function tankers(t){
  c.drawImage(sky,0,0)
  txt('ORBITAL REFUELING    /    SCENARIOS',960,107,28,blue)
- txt('How many tanker flights?',960,218,72,white)
+ txt('Flights per transfer capacity',960,218,54,white)
  for(let i=0;i<3;i++){
  let y=367+i*126,N=[17,11,9][i],col=i===1?yellow:blue
  if(i===1)box(184,y-52,1548,104,'#192d40',14)
@@ -65,41 +65,4 @@ function tankers(t){
  }
  txt('1,600 t target   ·   50 t initial reserve   ·   5% losses',960,755,36,white)
  txt('11 flights if each tanker can transfer 150 t before losses.',960,824,30,aqua)
-}
-function ledger(t){
- let k=1600-1220.53*step(t,55.15,57.8)-309.44*step(t,66.5,69.7)-.68*step(t,95,96)-41.02*step(t,99.6,102)
- const a=step(t,69.5,72),x=mix(692, 60,a),y=mix(552,692,a)
- tr(x,y,1,()=>{
- box(0,0,524,158,'#061323f7',17,'#2c475e',2)
- label('❄   CRYOGENIC PROPELLANT',22,28,21,blue)
- label(k.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' t',21,70,38,white)
- label((k/16).toFixed(1)+'%',501,70,30,aqua,'right')
- box(22,99,480,10,'#29425d',5);box(22,99,480*k/1600,10,aqua,5)
- label(t<65?'COOLING ACTIVE   /   SL1':t<95?'SL1 DETACHED   /   SHIP POWER':t<102?'DESCENT   /   SHIP POWER':'LANDED   /   RESERVE',22,134,20,t<65?green:yellow)
- },0,step(t,55,55.5)*(1-step(t,104,104.7)))
- if(t>85&&t<95)tr(960,88,1,()=>txt('Relay entry data before landing.',0,0,31,yellow),0,step(t,85,86)*(1-step(t,93,94)))
-}
-function records(t,s){
- let recap=s>=136.7
- if(recap)c.drawImage(sky,0,0)
- const items=['Cryogenic storage','Deep-space link','Atmospheric entry','Relay deployment','Landing','Surface operations']
- const done=[65,70,81,93,103,120].filter(k=>t>=k).length
- let a=step(t,69.5,72)
- let x=mix(960,1596,a),y=mix(811,777,a)
- if(recap){x=960;y=503;txt('What did we learn?',960,154,75,white)}
- tr(x,y,recap?2.36:1,()=>{
- box(-299,-87,598,174,'#061323f5',14,'#2c475e',1.6)
- label('MISSION DATA     /     '+done+' OF 6',-271,-57,20,blue)
- items.forEach((name,i)=>{let xx=-270+(i>2?304:0),yy=-17+i%3*36
- label(i<done?'✓':'○',xx,yy,23,i<done?green:gray)
- label(name,xx+30,yy,21,i<done?white:gray)})
- },0,recap?1:step(t,56,57)*(1-step(t,97,97.7)))
- if(recap)txt('Six data streams for the next ship.',960,808,36,yellow)
-}
-function footprints(){
- const glyphs=['1000110001101011010101010','1111010000111001000011110','1000010000100001000011110','0111010000100001000001110','0111010001100011000101110','1000111011101011000110001','1111010000111001000011110','0000000100000000010000000','0100000100000100010001000']
- glyphs.forEach((g,i)=>{for(let j=0;j<25;j++)if(g[j]==='1'){
- let x=909+i*99+16*(j%5)+4*Math.floor(j/5),y=787+17*Math.floor(j/5)
- tr(x,y,1.63,()=>{oval(0,0,4,3,'#305a82');trace(0,0,(i+j)%2?1:-1)},-.16)
- }})
 }

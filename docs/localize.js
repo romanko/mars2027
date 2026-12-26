@@ -1,20 +1,4 @@
 const captions={
- "A message from Mars": [
-  "Звістка з Марса",
-  "Вести с Марса"
- ],
- "Catch and refuel": [
-  "Захоплення й дозаправка",
-  "Захват и дозаправка"
- ],
- "The tanker question": [
-  "Скільки танкерів?",
-  "Сколько танкеров?"
- ],
- "One Starship": [
-  "Один Starship",
-  "Один Starship"
- ],
  "Starlinks and Optimus": [
   "Starlink та Optimus",
   "Starlink и Optimus"
@@ -43,29 +27,9 @@ const captions={
   "Корольов",
   "Королёв"
  ],
- "One small step": [
-  "Один маленький крок",
-  "Один маленький шаг"
- ],
  "Surface power": [
   "Живлення на поверхні",
   "Питание на поверхности"
- ],
- "Wait or send one?": [
-  "Чекати чи відправити одного?",
-  "Ждать или отправить одного?"
- ],
- "Team Optimus": [
-  "Команда Optimus",
-  "Команда Optimus"
- ],
- "What is a window worth?": [
-  "Чого варте вікно запуску?",
-  "Чего стоит окно запуска?"
- ],
- "Just send one": [
-  "Відправмо одного",
-  "Отправим одного"
  ],
  "Artemis refueling tests": [
   "Дозаправка для Artemis",
@@ -79,37 +43,9 @@ const captions={
   "КОРОЛЬОВ / 01.11.2028",
   "КОРОЛЁВ / 01.11.2028"
  ],
- "Elon, I’m on Mars.": [
-  "Ілоне, я на Марсі.",
-  "Илон, я на Марсе."
- ],
- "Your fleet hasn’t even": [
-  "Твій флот іще",
-  "Твой флот ещё"
- ],
- "launched yet. :)": [
-  "не стартував. :)",
-  "не стартовал. :)"
- ],
- "HOW?": [
-  "ЯК?",
-  "КАК?"
- ],
  "DECEMBER 1, 2028": [
   "1 ГРУДНЯ 2028",
   "1 ДЕКАБРЯ 2028"
- ],
- "Same launch date. Different experience.": [
-  "Одна дата старту. Різний досвід.",
-  "Одна дата старта. Разный опыт."
- ],
- "SEND ONE": [
-  "ВІДПРАВИТИ",
-  "ОТПРАВИТЬ"
- ],
- "WAIT": [
-  "ЧЕКАТИ",
-  "ЖДАТЬ"
  ],
  "Entry telemetry": [
   "Телеметрія входу",
@@ -151,10 +87,6 @@ const captions={
   "БЕЗ РОЗВІДНИКА",
   "БЕЗ РАЗВЕДЧИКА"
  ],
- "What’s another Mars window worth?": [
-  "Чого варте ще одне вікно до Марса?",
-  "Чего стоит ещё одно окно на Марс?"
- ],
  "Scout departs": [
   "Старт розвідника",
   "Старт разведчика"
@@ -167,30 +99,6 @@ const captions={
   "Прибуття групи",
   "Прибытие группы"
  ],
- "Next chance?": [
-  "Новий шанс?",
-  "Новый шанс?"
- ],
- "What if the first landing teaches us to change the hardware?": [
-  "А якщо після першої посадки доведеться змінити конструкцію?",
-  "А если после первой посадки придётся изменить конструкцию?"
- ],
- "Elon, what if the Moon program’s biggest": [
-  "Ілоне, а якщо під час місячних випробувань",
-  "Илон, а если во время лунных испытаний"
- ],
- "refueling test sent the first Starship to Mars?": [
-  "дозаправити перший Starship до Марса?",
-  "заправить первый Starship до Марса?"
- ],
- "One test. Two worlds.": [
-  "Один тест. Два світи.",
-  "Один тест. Два мира."
- ],
- "JUST SEND ONE.": [
-  "ВІДПРАВМО ОДНОГО.",
-  "ОТПРАВИМ ОДНОГО."
- ],
  "MAY 31, 2027 / EARTH ORBIT": [
   "31.05.2027 / ОРБІТА ЗЕМЛІ",
   "31.05.2027 / ОРБИТА ЗЕМЛИ"
@@ -199,33 +107,9 @@ const captions={
   "ЗЕМЛЯ",
   "ЗЕМЛЯ"
  ],
- "How’s Mars?": [
-  "Як там Марс?",
-  "Как там Марс?"
- ],
- "Needs more Optimus. :)": [
-  "Бракує Optimus. :)",
-  "Мало Optimus. :)"
- ],
  "ARTEMIS / ORBITAL REFUELING TESTS · PROPOSAL": [
   "ARTEMIS / ТЕСТИ ОРБІТАЛЬНОЇ ДОЗАПРАВКИ · ПРОПОЗИЦІЯ",
   "ARTEMIS / ТЕСТЫ ОРБИТАЛЬНОЙ ДОЗАПРАВКИ · ПРЕДЛОЖЕНИЕ"
- ],
- "Make the Mars ship the receiver.": [
-  "Хай паливо приймає корабель до Марса.",
-  "Пусть топливо примет корабль на Марс."
- ],
- "Two test flights. Nine more tankers.": [
-  "Два тестові рейси. Ще дев’ять танкерів.",
-  "Два тестовых рейса. Ещё девять танкеров."
- ],
- "Elon, where should the refueling test ship go": [
-  "Ілоне, куди відправити корабель",
-  "Илон, куда отправить корабль"
- ],
- "when its tanks are full? :)": [
-  "після тестової дозаправки? :)",
-  "после тестовой дозаправки? :)"
  ],
  "MOON": [
   "МІСЯЦЬ",
@@ -243,17 +127,9 @@ const captions={
   "ТАНКЕР",
   "ТАНКЕР"
  ],
- "Send it to Mars. :)": [
-  "На Марс. :)",
-  "На Марс. :)"
- ],
  "ORBITAL REFUELING / SCENARIOS": [
   "ОРБІТАЛЬНА ДОЗАПРАВКА / СЦЕНАРІЇ",
   "ОРБИТАЛЬНАЯ ДОЗАПРАВКА / СЦЕНАРИИ"
- ],
- "How many tanker flights?": [
-  "Скільки рейсів танкерів?",
-  "Сколько рейсов танкеров?"
  ],
  "t / flight": [
   "т / рейс",
@@ -304,12 +180,8 @@ const captions={
   "Посадка"
  ],
  "Surface operations": [
-  "На поверхні",
-  "На поверхности"
- ],
- "What did we learn?": [
-  "Що ми дізналися?",
-  "Что мы узнали?"
+  "Робота на поверхні",
+  "Работа на поверхности"
  ],
  "MISSION DATA /": [
   "ДАНІ МІСІЇ /",
@@ -359,41 +231,13 @@ const captions={
   "ПІДГОТОВКА / ЗЕМЛЯ",
   "ПОДГОТОВКА / ЗЕМЛЯ"
  ],
- "Catch. Refly.": [
-  "Спіймати. Запустити знову.",
-  "Поймать. Запустить снова."
- ],
  "Tower jets / Concept": [
   "Сопла вежі / Концепція",
   "Сопла башни / Концепция"
  ],
- "TEAM OPTIMUS": [
-  "КОМАНДА OPTIMUS",
-  "КОМАНДА OPTIMUS"
- ],
  "KOROLEV / SOL": [
   "КОРОЛЬОВ / СОЛ",
   "КОРОЛЁВ / СОЛ"
- ],
- "I’ve been expecting you. :)": [
-  "Я на вас чекав. :)",
-  "Я вас ждал. :)"
- ],
- "Elon, why wait until 2029": [
-  "Ілоне, навіщо чекати до 2029,",
-  "Илон, зачем ждать до 2029,"
- ],
- "for answers we could have": [
-  "якщо відповіді можливі",
-  "если ответы возможны"
- ],
- "in 2028?": [
-  "вже у 2028 році?",
-  "уже в 2028 году?"
- ],
- "Send one. Learn before sending many.": [
-  "Відправмо одного. Навчімось до польоту групи.",
-  "Отправим одного. Получим опыт до полёта группы."
  ],
  "CRYO": [
   "КРІО",
@@ -427,17 +271,9 @@ const captions={
   "МАРС / 31.05.2027",
   "МАРС / 31.05.2027"
  ],
- "JUST SEND": [
-  "ВІДПРАВМО",
-  "ОТПРАВИМ"
- ],
  "ONE.": [
   "ОДНОГО.",
   "ОДНОГО."
- ],
- "One Starship. The Starlink version.": [
-  "Один Starship. Версія для Starlink.",
-  "Один Starship. Версия для Starlink."
  ],
  "SHIP SYSTEMS / 518 DAYS TO MARS": [
   "СИСТЕМИ / 518 ДІБ ДО МАРСА",
@@ -454,22 +290,6 @@ const captions={
  "CONTAINER 02 / STARLINK FORMAT": [
   "КОНТЕЙНЕР 02 / ФОРМАТ STARLINK",
   "КОНТЕЙНЕР 02 / ФОРМАТ STARLINK"
- ],
- "Keep the fuel cold.": [
-  "Охолоджувати паливо.",
-  "Охлаждать топливо."
- ],
- "Land on ice.": [
-  "Сісти на лід.",
-  "Сесть на лёд."
- ],
- "One factory Optimus.": [
-  "Один серійний Optimus.",
-  "Один серийный Optimus."
- ],
- "Test the parts.": [
-  "Перевірити деталі.",
-  "Проверить детали."
  ],
  "CRYOGENIC SYSTEM": [
   "КРІОСИСТЕМА",
@@ -495,10 +315,6 @@ const captions={
   "Ціль SL1 / 55 кВт на 1 а. о.",
   "Цель SL1 / 55 кВт на 1 а. е."
  ],
- "Borrow a suit. :)": [
-  "Позичимо скафандр. :)",
-  "Одолжим скафандр. :)"
- ],
  "Thermal soles": [
   "Термопідошви",
   "Термоподошвы"
@@ -519,10 +335,6 @@ const captions={
   "OPTIMUS + СОНЦЕ",
   "OPTIMUS + СОЛНЦЕ"
  ],
- "No return ticket.": [
-  "Квиток в один бік.",
-  "Билет в один конец."
- ],
  "AUTONOMOUS TEST LAB": [
   "АВТОНОМНА ЛАБОРАТОРІЯ",
   "АВТОНОМНАЯ ЛАБОРАТОРИЯ"
@@ -534,30 +346,6 @@ const captions={
  "Suit fabrics · Solar film · Drill bits": [
   "Тканини · Плівка · Свердла",
   "Ткани · Плёнка · Свёрла"
- ],
- "Runs even if Optimus stays inside.": [
-  "Працює й без виходу Optimus.",
-  "Работает и без выхода Optimus."
- ],
- "for Optimus…": [
-  "для Optimus…",
-  "для Optimus…"
- ],
- "Optimus, we need power.": [
-  "Optimus, потрібна енергія.",
-  "Optimus, нужна энергия."
- ],
- "On it.": [
-  "Уже роблю.",
-  "Уже делаю."
- ],
- "Unroll. Lock. Power up.": [
-  "Розгорни. Закріпи. Підключи.",
-  "Разверни. Закрепи. Подключи."
- ],
- "Mars is online. :)": [
-  "Марс на зв’язку. :)",
-  "Марс на связи. :)"
  ],
  "MISSION 01 / MODEL": [
   "МІСІЯ 01 / МОДЕЛЬ",
@@ -614,10 +402,6 @@ const captions={
  "SURFACE POWER": [
   "ЕНЕРГІЯ НА ПОВЕРХНІ",
   "ЭНЕРГИЯ НА ПОВЕРХНОСТИ"
- ],
- "Keep updating software in flight.": [
-  "Оновлюємо ПЗ і під час польоту.",
-  "Обновляем ПО и в полёте."
  ],
  "KOROLEV": [
   "КОРОЛЬОВ",
@@ -739,33 +523,9 @@ const captions={
   "30 днів на аналіз",
   "30 дней на анализ"
  ],
- "347 days later": [
-  "Через 347 діб",
-  "Через 347 суток"
- ],
- "317 more days for software updates in flight.": [
-  "Ще 317 діб для оновлення ПЗ в польоті.",
-  "Ещё 317 суток для обновления ПО в полёте."
- ],
- "3 from production.": [
-  "Три серійні.",
-  "Три серийных."
- ],
  "6 landing rods": [
   "6 опор",
   "6 опор"
- ],
- "518 days to update software.": [
-  "518 діб на оновлення ПЗ.",
-  "518 суток на обновление ПО."
- ],
- "2 containers.": [
-  "2 контейнери.",
-  "2 контейнера."
- ],
- "30 days before launch.": [
-  "За 30 днів до старту.",
-  "За 30 дней до старта."
  ],
  "2 shared tests / 285 t net · Only if lunar reserves are intact": [
   "2 тести / 285 т · За умови збереження місячного резерву",
@@ -778,6 +538,166 @@ const captions={
  "11 flights if each tanker can transfer 150 t before losses.": [
   "11 рейсів за умови передачі 150 т до втрат за рейс.",
   "11 рейсов при передаче 150 т до потерь за рейс."
+ ],
+ "Mission objective": [
+  "Мета місії",
+  "Цель миссии"
+ ],
+ "Vehicle reuse": [
+  "Повторний запуск",
+  "Повторный запуск"
+ ],
+ "Tanker requirements": [
+  "Потреба в танкерах",
+  "Потребность в танкерах"
+ ],
+ "Ship configuration": [
+  "Конфігурація корабля",
+  "Конфигурация корабля"
+ ],
+ "Mobility on ice": [
+  "Рух на льоду",
+  "Движение по льду"
+ ],
+ "Data comparison": [
+  "Порівняння даних",
+  "Сравнение данных"
+ ],
+ "Second departure": [
+  "Другий відліт",
+  "Второй отлёт"
+ ],
+ "Second arrival": [
+  "Друге прибуття",
+  "Второе прибытие"
+ ],
+ "Mission dates": [
+  "Дати місії",
+  "Даты миссии"
+ ],
+ "Test windows": [
+  "Періоди випробувань",
+  "Периоды испытаний"
+ ],
+ "Mission architecture": [
+  "Архітектура місії",
+  "Архитектура миссии"
+ ],
+ "Capture and reflight test": [
+  "Захоплення та повторний запуск",
+  "Захват и повторный запуск"
+ ],
+ "Mars Starship as propellant receiver": [
+  "Корабель до Марса як приймач палива",
+  "Корабль на Марс как приёмник топлива"
+ ],
+ "Two shared flights + nine dedicated flights": [
+  "Два спільні рейси та дев’ять додаткових",
+  "Два совместных рейса и девять дополнительных"
+ ],
+ "Post-transfer checks": [
+  "Перевірки після дозаправки",
+  "Проверки после дозаправки"
+ ],
+ "Tank inventory and tanker clearance": [
+  "Запас палива й відведення танкера",
+  "Запас топлива и отвод танкера"
+ ],
+ "Earth departure readiness": [
+  "Готовність до відльоту",
+  "Готовность к отлёту"
+ ],
+ "Flights per transfer capacity": [
+  "Кількість рейсів за місткістю танкера",
+  "Число рейсов по вместимости танкера"
+ ],
+ "Starlink deployment configuration": [
+  "Конфігурація для випуску Starlink",
+  "Конфигурация для выпуска Starlink"
+ ],
+ "Landing rods": [
+  "Посадкові стрижні",
+  "Посадочные стержни"
+ ],
+ "Three relays": [
+  "Три ретранслятори",
+  "Три ретранслятора"
+ ],
+ "Optimus payload": [
+  "Оснащення Optimus",
+  "Оснащение Optimus"
+ ],
+ "Equipment tests": [
+  "Тести обладнання",
+  "Тесты оборудования"
+ ],
+ "Drive thermal protection": [
+  "Термозахист приводів",
+  "Термозащита приводов"
+ ],
+ "In-flight software validation": [
+  "Перевірка ПЗ у польоті",
+  "Проверка ПО в полёте"
+ ],
+ "Independent test sequence": [
+  "Автономні випробування",
+  "Автономные испытания"
+ ],
+ "Traction test": [
+  "Зчеплення з льодом",
+  "Сцепление со льдом"
+ ],
+ "Solar film deployment": [
+  "Розгортання сонячної плівки",
+  "Развёртывание солнечной плёнки"
+ ],
+ "Relay link test": [
+  "Перевірка зв’язку",
+  "Проверка связи"
+ ],
+ "Data available before departure": [
+  "Дані до відльоту",
+  "Данные до отлёта"
+ ],
+ "Flight measurements": [
+  "Польотні дані",
+  "Полётные данные"
+ ],
+ "Ground tests": [
+  "Наземні тести",
+  "Наземные испытания"
+ ],
+ "317-day transfer for software validation": [
+  "317 діб перельоту для перевірки ПЗ",
+  "317 суток перелёта для проверки ПО"
+ ],
+ "30-day analysis window": [
+  "30 діб на аналіз",
+  "30 суток на анализ"
+ ],
+ "Validate updates during cruise": [
+  "Перевірка оновлень під час перельоту",
+  "Проверка обновлений в полёте"
+ ],
+ "SECOND MISSION": [
+  "ДРУГА МІСІЯ",
+  "ВТОРАЯ МИССИЯ"
+ ],
+ "3 × Starlink": [
+  "3 × Starlink",
+  "3 × Starlink"
+ ],
+ "2 containers": [
+  "2 контейнери",
+  "2 контейнера"
+ ],
+ "1 × Optimus": [
+  "1 × Optimus",
+  "1 × Optimus"
+ ],
+ "Surface power test": [
+  "Випробування живлення",
+  "Испытание питания"
  ]
 }
 const locale=new URLSearchParams(location.search).get('lang')||'en'
@@ -787,7 +707,7 @@ function L(value){
  if(locale==='en')return s
  const match=captions[s.trim().replace(/\s+/g,' ')]
  if(match)return match[k]
- return s.replace('48 h 28 min',k?'48 ч 28 мин':'48 год 28 хв').replace(' TO LAUNCH 02',k?' ДО СТАРТА 02':' ДО СТАРТУ 02').replace('LEARN. FIX. UPGRADE.',k?'ИЗУЧИТЬ. ИСПРАВИТЬ. УЛУЧШИТЬ.':'ВИВЧИТИ. ВИПРАВИТИ. ПОКРАЩИТИ.').replace(/30 D(AYS)? /,k?'30 ДНЕЙ ':'30 ДНІВ ').replace(' EARTH DAYS LATER',k?' суток спустя':' діб потому').replace(' / flight',' / рейс').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,m=>(k?'ЯНВ ФЕВ МАР АПР МАЙ ИЮН ИЮЛ АВГ СЕН ОКТ НОЯ ДЕК':'СІЧ ЛЮТ БЕР КВІ ТРА ЧЕР ЛИП СЕР ВЕР ЖОВ ЛИС ГРУ').split(' ')['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(m)])
+ return s.replace('518 D + 48 H',k?'518 сут. + 48 ч':'518 діб + 48 год').replace('317 D',k?'317 сут.':'317 діб').replace('MARS 2027','МАРС 2027').replace('48 h 28 min',k?'48 ч 28 мин':'48 год 28 хв').replace(' TO LAUNCH 02',k?' ДО СТАРТА 02':' ДО СТАРТУ 02').replace('LEARN. FIX. UPGRADE.',k?'ИЗУЧИТЬ. ИСПРАВИТЬ. УЛУЧШИТЬ.':'ВИВЧИТИ. ВИПРАВИТИ. ПОКРАЩИТИ.').replace(/30 D(AYS)? /,k?'30 ДНЕЙ ':'30 ДНІВ ').replace(' EARTH DAYS LATER',k?' суток спустя':' діб потому').replace(' / flight',' / рейс').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,m=>(k?'ЯНВ ФЕВ МАР АПР МАЙ ИЮН ИЮЛ АВГ СЕН ОКТ НОЯ ДЕК':'СІЧ ЛЮТ БЕР КВІ ТРА ЧЕР ЛИП СЕР ВЕР ЖОВ ЛИС ГРУ').split(' ')['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(m)])
  .replace(/ EARTH DAYS/,k?' земных суток':' земних діб').replace(/ DAYS? ДО /,k?' сут. ДО ':' д. ДО ')
  .replace('TANKER','ТАНКЕР').replace('MISSION DATA',k?'ДАННЫЕ МИССИИ':'ДАНІ МІСІЇ').replace(' OF 6',k?' ИЗ 6':' ІЗ 6')
  .replace('KOROLEV',k?'КОРОЛЁВ':'КОРОЛЬОВ').replace('SOL ','СОЛ ').replaceAll(' m/s',' м/с').replaceAll('km/s','км/с').replaceAll(' km',' км').replace(/ t\b/g,' т').replace(/(\d)\.(\d)/g,'$1,$2')

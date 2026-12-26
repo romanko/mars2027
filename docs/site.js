@@ -64,8 +64,8 @@ function showFrame(at,row){
  setMode(false)
  returnTo=row
  location.hash='mission'
- if(movie())movie().seek(at)
- else film.addEventListener('load',()=>movie().seek(at),{once:true})
+ if(movie())movie().seek(at,Number(row.id.slice(3)))
+ else film.addEventListener('load',()=>movie().seek(at,Number(row.id.slice(3))),{once:true})
  $('#down').textContent=tr('Back to row ↓|До операції ↓|К операции ↓')
 }
 $('#down').onclick=e=>{
@@ -143,6 +143,13 @@ let last=''
 function sync(){
  const m=mapMode?model():movie()
  if(!m?.sample)return
+ if(!mapMode&&m.position>=184){
+  if(last!=='summary'){
+   $('#stats').innerHTML='<a href="#review" style="grid-column:1/-1">'+tr('Preflight review ↓|Перевірки перед стартом ↓|Проверки перед стартом ↓')+'</a>'
+   last='summary'
+  }
+  return
+ }
  const stats=metrics(m.sample()).map(([key,val])=>'<div><small>'+tr(labels[key])+'</small><b>'+val+'</b></div>').join('')
  if(stats!==last){$('#stats').innerHTML=stats;last=stats}
  if(mapMode){
@@ -171,3 +178,28 @@ new IntersectionObserver(([e])=>{if(!e.isIntersecting)stop()}).observe($('#stage
 film.onload=()=>{if(mapMode||$('#stage').getBoundingClientRect().bottom<0)movie()?.stop();sync()}
 film.src='film.html?lang='+lang+(location.hash&&location.hash!=='#mission'?'&render':'')
 setInterval(sync,150)
+
+// Status applies to the statement in this row, not to hardware readiness.
+const reviews=[
+ [0,15,'Propellant transfer|Дозаправка|Дозаправка','11 transfers to reach 1,600 t, assuming 50 t aboard, up to 150 t per flight and 5% losses.|11 передач до цілі 1 600 т за початкових 50 т, до 150 т за рейс і втрат 5%.|11 передач до цели 1 600 т при начальных 50 т, до 150 т за рейс и потерях 5%.'],
+ [2,21,'Cryogenic storage|Кріосистема|Криосистема','Measure boil-off and cooling power over 518 days. The model assumes zero cruise loss.|Виміряти випаровування й потужність охолодження за 518 діб. У моделі втрати за час перельоту нульові.|Измерить испарение и мощность охлаждения за 518 суток. Модель предполагает нулевые потери в перелёте.'],
+ [1,20,'Starlink','SL1 supplies cooling power before separation. SL2 and SL3 relay data from Mars orbit.|SL1 живить кріосистему до відокремлення. SL2 і SL3 передають дані з орбіти Марса.|SL1 питает криосистему до отделения. SL2 и SL3 передают данные с орбиты Марса.'],
+ [0,32,'Thermal protection|Теплозахист|Теплозащита','Peak heat fluxes of 550 and 157.5 kW/m² for the two passes. Tile temperatures remain unverified.|Піки теплового потоку за два проходи — 550 і 157,5 кВт/м². Температуру плиток ще слід перевірити.|Пики теплового потока за два прохода — 550 и 157,5 кВт/м². Температуру плиток ещё предстоит проверить.'],
+ [1,42,'Landing site|Місце посадки|Место посадки','Korolev crater is a candidate. Verify reachability against terrain and navigation errors.|Кратер Корольова — кандидат. Перевірити досяжність з урахуванням рельєфу й похибок наведення.|Кратер Королёва — кандидат. Проверить достижимость с учётом рельефа и ошибок наведения.'],
+ [2,3,'Landing rods|Посадкові опори|Посадочные опоры','Load-test all six rods on ice. Measure penetration, tilt and hull clearance.|Випробувати шість опор на льоду під навантаженням. Виміряти заглиблення, нахил і зазор під корпусом.|Испытать шесть опор на льду под нагрузкой. Измерить заглубление, наклон и зазор под корпусом.'],
+ [2,51,'Optimus','Test traction, drive temperatures and autonomous solar film deployment in simulated Martian conditions.|Перевірити зчеплення з льодом, температуру приводів та автономне розгортання сонячної плівки в умовах, наближених до марсіанських.|Проверить сцепление со льдом, температуру приводов и автономное развёртывание солнечной плёнки в условиях, близких к марсианским.']
+]
+const statusLabels=['Calculated|Розраховано|Рассчитано','Proposed|Запропоновано|Предложено','Test required|Потребує випробувань|Требует испытаний']
+const review=$('#review')
+review.innerHTML='<h2>'+tr('Preflight engineering review|Що перевірити до старту|Что проверить до старта')+'</h2>'
+for(const [status,id,name,detail] of reviews){
+ const row=document.createElement('a')
+ row.href='#op-'+id
+ row.innerHTML='<b>'+tr(name)+' ↗</b><span class="state'+status+'">'+tr(statusLabels[status])+'</span><span>'+tr(detail)+'</span>'
+ row.onclick=()=>{document.getElementById('op-'+id).open=true}
+ review.append(row)
+}
+const reviewLink=document.createElement('a')
+reviewLink.href='#review'
+reviewLink.textContent=tr('Preflight review ↓|До перевірок перед стартом ↓|К проверкам перед стартом ↓')
+$('#intro').append(' ',reviewLink)

@@ -120,10 +120,6 @@ tr(-(pose.pitch||0)*12,-157+(pose.pitch||0)*12,1,()=>{
 box(-26,-35,52,69,grad(-26,0,26,0,'#bbbbbd','#252a32','#0b1019'),23)
 if(pose.back)return; c.translate(0,(pose.pitch||0)*7);box(-25,-33,48,59,grad(-24,-28,14,19,'#555e6a','#020309','#090d13'),22,'#8d8d85',1)
 line([[-19,-15],[-17,-22],[-10,-27],[-4,-28]],'#ddeaff88',1.8)
-tr(0,0,1,()=>{
-dot(-9,-6,2.3,white);dot(9,-7,2.3,white)
-c.beginPath();c.moveTo(-10,5);c.quadraticCurveTo(1,17,12,3);c.strokeStyle=white;c.lineWidth=3;c.stroke()
-},0,smile)
 },-.155*wave-.41*(pose.pitch||0))
 for(let s of [-1,1]){
 let a=[s*47,-98],b=[s*57+reach*29,-33-25*fold],d=[s*(51-40*fold)+reach*50,25-92*fold+reach*9]
@@ -188,15 +184,15 @@ glow(x,y,644,'#2575b83b')
 tr(x,y,s,()=>ship(t),-.23*(1-p)+.009*sin(t*1.1))
 if(t<4.4)tr(129,380,1,()=>{
 label('MARS    /    MAY 31, 2027',0,-95,32,yellow)
-label('JUST SEND',0,5,119);label('ONE.',0,142,151,yellow)
-label('One Starship. The Starlink version.',4,269,41)
+label('STARSHIP',0,5,84);label('MARS 2027',0,115,83,yellow)
+label('Starlink deployment configuration',4,269,41)
 },0,1-step(t,2.75,3.75))
 if(t<3.5)return
 let j=t<9.6?0:t<14?1:t<21?2:3,col=[aqua,blue,yellow,green][j]
 let a=[3.5,9.6,14,21][j],b=[9.6,14,21,25.8][j],f=step(t,a,a+.36)*(1-step(t,b-.45,b))
 tr(784,203,1,()=>{
 label(['SHIP SYSTEMS  /  518 DAYS TO MARS','STARLINK V3  /  DEEP-SPACE LINKS','CONTAINER 01  /  STARLINK FORMAT','CONTAINER 02  /  STARLINK FORMAT'][j],0,-61,27,col)
-label([t<7.8?'Keep the fuel cold.':'Land on ice.','3 from production.','One factory Optimus.','Test the parts.'][j],-3,26,75)
+label([t<7.8?'Cryogenic storage':'Landing rods','Three relays','Optimus payload','Equipment tests'][j],-3,26,54)
 },0,f)
 function load(p,tx,ty,hx,hy,size,fn,zoom=1){
 tr(mix(tx,hx,p),mix(ty,hy,p),mix(zoom,size,p),fn,0,1-step(p,.88,1))}
@@ -220,25 +216,25 @@ tr(0,0,1,()=>load(q,774,370+189*i,413,351-14*i,.065,()=>link(i,t),1.09),0,step(t
 if(j===2){
 let q=step(t,19.65,20.72),fold=step(t,18.3,19.58)
 tr(0,0,1,()=>load(q,768,380,413,294,.046,()=>{
-box(0,0,867,478,'#0a1d32bb',20,'#607e96',3)
+box(0,0,627,478,'#0a1d32bb',20,'#607e96',3)
 let wave=step(t,17.46,17.87)*(1-step(t,18.3,18.72)),zoom=step(t,16.3,17.02)*(1-step(t,17.97,18.45))
 tr(129-5*zoom,251+38*fold+133*zoom,1.2+.64*zoom,()=>{c.beginPath();c.rect(-110,-200,240,200+(173-130*zoom));c.clip();bot(0,fold,0,step(t,15.17,15.97),step(t,15.8,16.35),wave,t*14,step(t,17,17.35))})
 tr(761,122,1,()=>{box(-88,-88,176,176,white,15);c.clip();c.drawImage(ladderPhoto,-88,-88,176,176)},0,step(t,15.65,16.15))
-label('Borrow a suit. :)',362,78,33)
+label('Drive thermal protection',362,78,33)
 label('Thermal soles',362,135,37)
 label('Rope ladder',362,192,31)
 crate(326,275,482,93,'SOLAR POWER KIT',yellow,'☀')
 label('Solar film  ·  Anchors  ·  Cables',338,422,25,yellow)
-tr(0,0,1,()=>crate(0,0,867,478,'OPTIMUS  +  SOLAR',yellow,'01'),0,step(t,19.1,19.68))
+tr(0,0,1,()=>crate(0,0,627,478,'OPTIMUS  +  SOLAR',yellow,'01'),0,step(t,19.1,19.68))
 }),0,step(t,14,14.45))
-tr(785,936,1,()=>label(t<16.25?'No return ticket.':'518 days to update software.',0,0,39,yellow),0,f)}
+tr(785,936,1,()=>label(t<16.25?'Surface operations':'In-flight software validation',0,0,39,yellow),0,f)}
 if(j===3){
 let q=step(t,24.37,25.33)
 tr(0,0,1,()=>load(q,780,409,413,309,.047,()=>crate(0,0,840,161,'AUTONOMOUS TEST LAB',green,'02')),0,step(t,21,21.5))
 tr(785,657,1,()=>{
 label('Drives  ·  Seals  ·  Connectors  ·  Cameras',0,0,35)
 label('Suit fabrics  ·  Solar film  ·  Drill bits',0,54,35)
-label('Runs even if Optimus stays inside.',0,164,40,green)
+label('Independent test sequence',0,164,40,green)
 },0,f*(1-q))}
 }
 const terrain=layer(1920,1080)
@@ -347,16 +343,14 @@ bot(u<2.36?sin(down*46*pi):gait+sin(pi*first)-sin(pi*walk),0,0,1,1,0,0,step(u,4.
 c.restore()
 if(u<2.4)txt('KOROLEV  /  NOV 01, 2028',1000,226,34,yellow,'left')
 else if(u<4.86)tr(985,0,1,()=>{
-txt('One small step',0,354,79,white,'left',800);txt('for Optimus…',0,453,79,yellow,'left',800)
+txt('Mobility on ice',0,354,53,white,'left',800);txt('Traction test',0,453,49,yellow,'left',800)
 },0,step(u,2.48,2.9)*(1-step(u,4.52,4.86)))
 else if(u<6.35){
-txt('EARTH',946,224,32,yellow,'left')
-txt('Optimus, we need power.',942,301,60,white,'left')
-if(u>5.7)txt('On it.',942,414,76,green,'left',800)
-}else if(u<9.09)txt('Unroll. Lock. Power up.',944,150,55,white,'left')
+txt('Surface power test',940,264,49,yellow,'left')
+}else if(u<9.09)txt('Solar film deployment',944,150,55,white,'left')
 else if(u<10.98)relay(u)
 if(u>=10.72&&elapsed<121.12){
-tr(0,0,1,()=>{txt('Mars is online. :)',694,213,90,white,'left',810)
+tr(0,0,1,()=>{txt('Relay link test',694,213,55,white,'left',810)
 txt('NOVEMBER 1, 2028',699,310,36,yellow,'left')
 },0,step(u,10.97,11.09)*(1-step(elapsed,120.84,121.12)))
 {let a=step(u,10.72,11.1)
@@ -366,7 +360,7 @@ tr(mix(965,1350,a),mix(796,658,a),mix(.15,1.8,a),()=>bot(0,0,0,1,1,step(u,11.04,
 function summary(t){
 tr(433,530,.99,()=>ship(26))
 label('MISSION 01    /    MODEL',790,150,28,blue)
-for(let [i,v] of ['3 Starlinks.','2 containers.','1 Optimus.'].entries())tr(790,300+i*112,1,()=>label(v,0,0,86,[blue,green,yellow][i]),0,step(t,27.65+i*.22,27.98+i*.22))
+for(let [i,v] of ['3 × Starlink','2 containers','1 × Optimus'].entries())tr(790,300+i*112,1,()=>label(v,0,0,62,[blue,green,yellow][i]),0,step(t,27.65+i*.22,27.98+i*.22))
 line([[790,638],[1680,638]],gray,1.5)
 label('12.2 t equipment   /   170 t ship   /   1,600 t fuel',790,697,32)
 box(790,744,895,17,blue,6);box(790,744,92,17,gray,4);box(790,744,6.13,17,yellow,2)
@@ -384,7 +378,7 @@ label('MARS',278,791,27,red,'center')
 let a=[395,427],b=[635,355+22*sin(u)],z=[794,489]
 pulse(a,[478,365],u,yellow);sat(478,365,.15,1.95);label('SL2',453,317,21,blue);pulse([478,365],b,u,blue);pulse(b,z,u,blue);glow(...z,82,'#76ceff66');dot(...z,39,'#3286bf');dot(783,479,15,'#83cda1');label('EARTH',794,554,22,blue,'center');sat(...b,-.36,3.9);label('SL1',b[0]+113,b[1]-8,25,yellow,'center')
 label('FLIGHT DATA    /    NEXT STARSHIP',120,132,32,blue)
-label('30 days before launch.',115,217,66)
+label('30-day analysis window',115,217,66)
 tr(1555,535,.87,()=>ship(26))
 let list=[['Entry heating','Adjust guidance',-304],['Ice contact','Revise the rods',414],['Solar output','Size the solar film',-171],['Robot motion','Update software',-234]]
 for(let [i,[v,q,h]] of list.entries()){
@@ -402,5 +396,5 @@ poly([[0,0],[W,0],[W+49,83],[-49,83]],'#154677',blue,3)
 for(let n=1;n<10;n++)line([[n*W/10,0],[n*(W+98)/10-49,83]],blue,1.5)
 label('SURFACE POWER',W/2,126,24,blue,'center')})}
 }}
-label('Keep updating software in flight.',116,948,37,white)
+label('Validate updates during cruise',116,948,37,white)
 }
