@@ -5,7 +5,7 @@ function box(x,y,w,h,b,r=0,edge=null,l=1){c.beginPath();c.roundRect(x,y,w,h,r);c
 function poly(p,b,e,w){c.beginPath();p.forEach(q=>c.lineTo(...q));c.closePath();c.fillStyle=b;c.fill();if(e)line([...p,p[0]],e,w)}
 function oval(x,y,w,h,b){c.fillStyle=b;c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fill()}
 function tr(x,y,s,fn,a=0,op=1){c.save();c.translate(x,y);c.scale(s,s);c.rotate(a);c.globalAlpha*=cl(op);fn();c.restore()}
-function label(str,x,y,h,col=white,align='left',wt=650){c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.font=wt+' '+h+'px system-ui';c.fillText(str,x,y)}
+function label(str,x,y,h,col=white,align='left',wt=650){c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';c.font=wt+' '+h+'px system-ui';paint(c,str,x,y)}
 function step(t,a,b){return smooth((t-a)/(b-a))}
 function ship(t,ground=false){
 const k=16.6,Y=z=>418-k*z,R=(13.7**2+4.5**2)/9,cut=ground?0:step(t,2.7,4.4)

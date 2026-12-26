@@ -1,8 +1,8 @@
-# JUST SEND ONE
+# Mars-2027
 
 **Could the Starship receiving propellant in a lunar refueling test scout Mars before the fleet leaves?**
 
-[Launch the interactive mission](https://romanko.github.io/just-send-one/) · [Full film (3:15)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.mp4) · [Short film (2:19)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2-X-139s.mp4) · [Offline HTML](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.html)
+[Mission timeline](https://romanko.github.io/just-send-one/#timeline) · [Launch the interactive mission](https://romanko.github.io/just-send-one/) · [Full film (3:15)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.mp4) · [Short film (2:19)](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2-X-139s.mp4) · [Offline HTML](https://github.com/romanko/just-send-one/releases/download/v2.2/Just-Send-One-v2.2.html)
 
 [![Mission storyboard](review.jpg)](https://romanko.github.io/just-send-one/)
 
@@ -22,6 +22,12 @@ These are modeled dates and capabilities. SpaceX and NASA have not endorsed this
 The 1,600 t target assumes 50 t already onboard and up to 150 t per transfer before 5% losses. Eleven tanker flights are required. Nine additional flights would suffice only if two full demonstration transfers were available without reducing lunar reserves.
 
 [Engineering assumptions (Ukrainian)](engineering.md) · [Flight data (CSV)](docs/flight.csv) · [Chapters](docs/chapters.txt) · [Related project: Starship Tower Jets](https://romanko.github.io/starship-tower-jets/)
+
+## Mission timeline
+
+Choose English, Ukrainian or Russian. The presentation and the 15 operations share the simplified v2.2 profile (one Optimus, three Starlinks and two containers). The two views pause when switching sections. Select an operation to inspect the corresponding phase or drag the calendar slider. The timeline is compressed and playback speed varies. Refueling dates are unspecified. The second trajectory stops at arrival, with no second landing modeled.
+
+[Atmospheric profiles (CSV)](docs/profile.csv) · [Ukrainian](https://romanko.github.io/just-send-one/?lang=uk#timeline) · [Russian](https://romanko.github.io/just-send-one/?lang=ru#timeline)
 
 ## Explore
 

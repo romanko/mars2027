@@ -151,6 +151,6 @@ function sound(a,t){
  o.frequency.value=h;o.connect(g);g.connect(ac.destination)
  g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(h<100?.14:.082,n+.009);g.gain.exponentialRampToValueAtTime(.0001,n+.09);o.start(n);o.stop(n+.1)
  }}
-function loop(n){if(play){let a=time;time=Math.min(lengthSec,time+(n-last)/1000);draw(time);sound(a,time);if(time===lengthSec)play=false}last=n;requestAnimationFrame(loop)}
+function loop(n){if(play){let a=time;time=Math.min(lengthSec,time+Math.max(0,n-last)/1000);draw(time);sound(a,time);if(time===lengthSec)play=false}last=n;requestAnimationFrame(loop)}
 function seek(t){play=false;time=cl(t/lengthSec)*lengthSec;draw(time)}
 function pause(){if(!ac)ac=new AudioContext();ac.resume();if(time>=lengthSec)time=0;play=!play}

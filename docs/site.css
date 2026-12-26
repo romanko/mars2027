@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#020509;color:#f4f7fc;font:16px/1.5 system-ui,sans-serif;--gold:#ffda51;--line:#263443;--blue:#90d5ff}
+body,h1,p{margin:0}
+body{max-width:1680px;margin:auto}
+header,.row,footer,nav{display:flex;align-items:center;gap:18px}
+header{height:52px;padding:0 3vw}
+strong{font-size:20px;letter-spacing:.04em}
+nav{margin-left:auto;gap:4px}
+button,a{background:none;color:var(--blue);font:inherit;cursor:pointer;border:0;text-decoration:none}
+button{padding:6px 9px}
+button:hover,a:hover,[aria-pressed=true]{color:var(--gold)}
+nav button{font-size:14px}
+nav [aria-pressed=true]{border-bottom:2px solid}
+iframe{display:block;border:0;width:100%}
+#film{height:min(calc(100dvh - 106px),calc(56.25vw + 56px))}
+#down{display:grid;place-items:center;color:var(--gold);height:54px;font-weight:600;border-bottom:1px solid var(--line)}
+#timeline{padding:32px 3vw 6vh;min-height:100dvh;background:linear-gradient(145deg,#091421,transparent 58%)}
+.row{justify-content:space-between}
+h1{font-size:clamp(24px,3vw,42px);line-height:1.15;letter-spacing:-.035em}
+p,aside{color:#abbfd2;margin:14px 0 24px;max-width:98ch}
+.grid{display:grid;grid-template-columns:1.9fr 1fr;gap:2.2vw;align-items:start}
+.orbit{position:sticky;top:10px;background:#020509}
+#calendar{aspect-ratio:16/9}
+.controls{padding:6px;gap:8px;font:14px ui-monospace,monospace}
+input{min-width:30px;flex:1;accent-color:var(--gold)}
+#events{max-height:calc(33vw + 44px);overflow:auto;scrollbar-color:#465f73 transparent;border-top:1px solid var(--line)}
+#events button{display:grid;width:100%;text-align:left;grid-template-columns:100px 1fr;padding:15px 10px;border-bottom:1px solid var(--line);font-weight:600;color:#eef5ff}
+time{color:var(--blue);font:13px/1.9 ui-monospace,monospace}
+#events [aria-current=true],#events button:hover{background:#102234;box-shadow:inset 3px 0 var(--gold)}
+[aria-current=true] time{color:var(--gold)}
+small{grid-column:2;font-size:14px;font-weight:400;color:#b2c5d8;margin-top:4px}
+aside{border-left:2px solid #ff946e;padding-left:16px;margin:30px 0}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px;font-size:14px}
+@media(max-width:930px){.grid{display:block}.orbit{top:0;z-index:1}#events{max-height:none}#back{font-size:13px}header{gap:10px}strong{font-size:16px}nav button{padding:6px}#timeline{padding-top:20px}}
+@media(max-height:550px){.orbit{position:static}#film{height:calc(100dvh - 106px)}}
