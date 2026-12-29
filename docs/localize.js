@@ -348,7 +348,7 @@ const captions={
   "OPTIMUS + СОЛНЦЕ"
  ],
  "AUTONOMOUS TEST LAB": [
-  "АВТОНОМНА ЛАБОРАТОРІЯ",
+  "ЛАБОРАТОРІЯ",
   "АВТОНОМНАЯ ЛАБОРАТОРИЯ"
  ],
  "Drives · Seals · Connectors · Cameras": [
@@ -616,7 +616,7 @@ const captions={
   "Проверка ПО в полёте"
  ],
  "Independent test sequence": [
-  "Автономні випробування",
+  "Випробування з Оптимусом",
   "Автономные испытания"
  ],
  "Traction test": [
@@ -664,20 +664,21 @@ const captions={
   "Испытание питания"
  ]
 }
-const locale=new URLSearchParams(location.search).get('lang')||'en'
+const locale='uk' // canonical source labels
 document.documentElement.lang=locale
 function L(value){
  const s=String(value),k=locale==='uk'?0:1
- if(locale==='en')return s
+ if(locale==='en'||s.includes('CC BY-SA'))return s
  const match=captions[s.trim().replace(/\s+/g,' ')]
  if(match)return match[k]
  return s.replace('518 D + 48 H',k?'518 сут. + 48 ч':'518 діб + 48 год').replace('MARS 2027','МАРС 2027').replace('48 h 28 min',k?'48 ч 28 мин':'48 год 28 хв').replace(' TO LAUNCH 02',k?' ДО СТАРТА 02':' ДО СТАРТУ 02').replace('LEARN. FIX. UPGRADE.',k?'ИЗУЧИТЬ. ИСПРАВИТЬ. УЛУЧШИТЬ.':'ВИВЧИТИ. ВИПРАВИТИ. ПОКРАЩИТИ.').replace(/30 D(AYS)? /,k?'30 ДНЕЙ ':'30 ДНІВ ').replace(' EARTH DAYS LATER',k?' суток спустя':' діб потому').replace(' / flight',' / рейс').replace(/\b(JAN|FEB|MAR|APR|MAY|JUN|JUL|AUG|SEP|OCT|NOV|DEC)\b/g,m=>(k?'ЯНВ ФЕВ МАР АПР МАЙ ИЮН ИЮЛ АВГ СЕН ОКТ НОЯ ДЕК':'СІЧ ЛЮТ БЕР КВІ ТРА ЧЕР ЛИП СЕР ВЕР ЖОВ ЛИС ГРУ').split(' ')['JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC'.split(' ').indexOf(m)])
  .replace(/ EARTH DAYS/,k?' земных суток':' земних діб').replace(/ DAYS? ДО /,k?' сут. ДО ':' д. ДО ')
  .replace('TANKER','ТАНКЕР').replace('MISSION DATA',k?'ДАННЫЕ МИССИИ':'ДАНІ МІСІЇ').replace(' OF 6',k?' ИЗ 6':' ІЗ 6')
- .replace('KOROLEV',k?'КОРОЛЁВ':'КОРОЛЬОВ').replace('SOL ','СОЛ ').replaceAll(' m/s',' м/с').replaceAll('km/s','км/с').replaceAll(' km',' км').replace(/ t\b/g,' т').replace(/(\d)\.(\d)/g,'$1,$2')
+ .replace('KOROLEV',k?'КОРОЛЁВ':'КОРОЛЬОВ').replace('SOL ','СОЛ ').replaceAll(' m/s',' м/с').replaceAll('km/s','км/с').replaceAll(' km',' км').replace(/ t\b/g,' т').replace(/(\d+)\.(\d+)(?![\d.])/g,(v,a,b)=>b.length===4?v:a+','+b)
 }
 function paint(ctx,value,x,y,outline=false){
- const text=L(value),limit=Math.max(ctx.measureText(String(value)).width*1.12,1)
- if(outline)ctx.strokeText(text,x,y,limit)
+ const source=L(value),text=tr41(source),limit=Math.max(ctx.measureText(String(value)).width*1.12,ctx.measureText(source).width*1.04,1)
+ ctx.strokeStyle='#031022cd';ctx.lineJoin='round';ctx.lineWidth=Math.max(.55,parseFloat(ctx.font.split('px')[0].split(' ').at(-1))*.064)
+ track41(source,text,x,y,limit);ctx.strokeText(text,x,y,limit)
  ctx.fillText(text,x,y,limit)
 }

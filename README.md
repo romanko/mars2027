@@ -1,35 +1,27 @@
-# Mars-2027 · v2.5
+# Mars-2027 · v4.2
 
-Engineering review of a proposed robotic Mars precursor mission. Compare model predictions with the measurements required for future missions.
+[Interactive film](https://romanko.github.io/mars2027/) · [Full HD downloads](https://github.com/romanko/mars2027/releases/tag/v4.2) · [Team projects](https://romanko.github.io/)
 
-[Interactive presentation](https://romanko.github.io/mars2027/) · [56 operations](https://romanko.github.io/mars2027/#timeline) · [Preflight review](https://romanko.github.io/mars2027/#review)
+## English
 
-## Mission scenario
+[Watch in English](https://romanko.github.io/mars2027/?lang=en) · [Download MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-EN.mp4) · [Mission timeline](https://romanko.github.io/mars2027/?lang=en#timeline) · [Transcript](https://romanko.github.io/mars2027/?lang=en#script)
 
-One ship carries a robot and three proposed relay spacecraft. The goal is to return data on cryogenic storage, communications, entry, relay deployment, landing and surface operations for future missions.
+Could Starship land on the ice of Korolev Crater before the December 2028 launch window? Explore the proposed trajectory, cryogenic storage, two atmospheric passes and surface experiments. Independent concept by Team Korolev. Dates and performance estimates belong to the mission model.
 
-| Scenario milestone | Date |
-| --- | --- |
-| Depart Earth orbit | May 31, 2027 |
-| Reach Mars after 518 days | October 30, 2028 |
-| Land near Korolev | November 1, 2028 |
+## Українська
 
-These are modeled dates and capabilities. SpaceX and NASA have not endorsed this independent proposal. Shared Artemis transfers are hypothetical.
+[Дивитися українською](https://romanko.github.io/mars2027/?lang=uk) · [Завантажити MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-UK.mp4) · [Циклограма](https://romanko.github.io/mars2027/?lang=uk#timeline) · [Текст озвучки](https://romanko.github.io/mars2027/?lang=uk#script)
 
-The 1,600 t target assumes 50 t already onboard and up to 150 t per transfer before 5% losses. Eleven tanker flights are required. Nine additional flights would suffice only if two full demonstration transfers were available without reducing lunar reserves.
+Чи може Старшип сісти на лід кратера Корольова до відкриття стартового вікна у грудні 2028 року? Команда Корольова пропонує траєкторію, спосіб зберігання палива, два проходи крізь атмосферу та експерименти на поверхні. Дати й параметри розрахункові.
 
-[Engineering assumptions (Ukrainian)](engineering.md) · [Flight data (CSV)](docs/flight.csv) · [Chapters](docs/chapters.txt) · [Related project: Starship Tower Jets](https://romanko.github.io/starship-tower-jets/)
+## Русский
 
-## Mission timeline
+[Смотреть на русском](https://romanko.github.io/mars2027/?lang=ru) · [Скачать MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-RU.mp4) · [Циклограмма](https://romanko.github.io/mars2027/?lang=ru#timeline) · [Текст озвучки](https://romanko.github.io/mars2027/?lang=ru#script)
 
-Choose English, Ukrainian or Russian. The presentation and 56 operations in 14 phases share the simplified v2.2 profile (one Optimus, three Starlinks and two containers). Use one viewer to switch between the film and the orbital calendar. Expand any operation to inspect its test objective and jump to a related scene. Scene times are editorial cues, separate from the mission clock. Earth ranges are projected onto the ecliptic. The timeline is compressed and playback speed varies. Refueling dates are unspecified.
+Может ли Старшип сесть на лёд кратера Королёва до открытия стартового окна в декабре 2028 года? Команда Королёва предлагает траекторию, способ хранения топлива, два прохода через атмосферу и эксперименты на поверхности. Даты и параметры расчётные.
 
-[Atmospheric profiles (CSV)](docs/profile.csv) · [Ukrainian](https://romanko.github.io/mars2027/?lang=uk#timeline) · [Russian](https://romanko.github.io/mars2027/?lang=ru#timeline)
+---
 
-## Explore
+[Scene 6 · Starlink](https://romanko.github.io/mars2027/?lang=en&scene=6) · [Image credits](docs/credits.txt) · [Starship Tower Jets](https://romanko.github.io/starship-tower-jets/)
 
-Click the scene or press Space to pause and resume. Select a date on the bottom timeline. M opens the 18 chapters, Esc closes them, the arrow keys move one second and Shift plus an arrow moves a tenth of a second. F opens fullscreen.
-
-To run locally, serve the docs directory with a static web server, for example `python3 -m http.server 8000 --directory docs`. The animation uses precomputed trajectories. The CSV contains simulation outputs, not flight telemetry.
-
-Mars map by [Solar System Scope](https://www.solarsystemscope.com/textures/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adapted for a shaded rotating globe.
+Local preview with Python 3 — run `python3 -m http.server 8000 --directory docs` and open http://localhost:8000/.

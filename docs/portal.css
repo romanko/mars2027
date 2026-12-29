@@ -1,0 +1,42 @@
+html{color-scheme:dark;background:#081220}
+body{place-items:normal;display:block;max-width:1140px;margin:auto;min-height:100vh;padding:0 3% 32px;background:transparent;color:#bfd1e6;font:16px/1.5 system-ui}
+html body :is(#mission,.intro,.actions,section,#links) *{font-family:system-ui;font-weight:400!important}
+a{color:#a1d8ff;text-decoration:none;cursor:pointer}
+a:hover,summary:hover{color:#ffb078}
+#mission,#home,.intro,.actions,#links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#mission,.actions,#links,section{border-bottom:1px solid #c0dcff38;padding:14px 0}
+#home{color:#dce9f8;font-size:15px}
+nav a{font-size:14px;padding:8px 11px;border-radius:6px}
+nav [aria-current]{background:#233952;color:#ffb078}
+.intro{padding:18px 0}
+h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.045em;line-height:1.1;margin:0}
+em,#download,.num{color:#ffab69;font-style:normal}
+main{padding:0;width:100%;background:#030b15;border-radius:10px;overflow:hidden}
+header,footer{padding:9px 12px;gap:8px;font-size:14px}
+footer{flex-wrap:wrap}audio{height:38px;min-width:180px}
+canvas{margin:0;max-height:calc(100dvh - 136px)}
+#sel{max-width:60%;min-width:0}
+main:fullscreen canvas{max-height:calc(100dvh - 160px)}
+.actions,#links{flex-wrap:wrap;font-size:14px}
+h2{font-size:22px;margin:8px 0 14px;color:#f2f7ff}
+.stats,.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.stats div{padding:8px 0;display:flex;justify-content:space-between;gap:10px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+summary{cursor:pointer;padding:11px 0}
+details{border-top:1px solid #c0dcff25}
+details p{margin:0 0 12px;color:#b9cbe1}
+summary span{display:inline-block;font-size:14px;min-width:92px}
+#script summary span{min-width:62px}
+#script p{max-width:76ch}
+#script button{margin-bottom:12px}
+@media(max-width:760px){
+ .grid,.stats{display:block}#mission{gap:0}#home{gap:6px;font-size:13px}nav a{padding:8px 6px;font-size:13px}
+ header,footer{font-size:12px;gap:4px;padding:6px}
+ audio{flex-basis:100%}footer{justify-content:center}
+ small,#visit{display:none}#sel{flex:1;max-width:none}
+ button,select{padding:7px 5px}
+ .intro,.actions,#links{font-size:13px}.intro{padding:13px 0}
+ .actions{gap:10px}#download{width:100%}body{font-size:14px}
+ summary span{min-width:84px}
+}
+@media(max-height:560px){main:not(:fullscreen) header{display:flex}main:fullscreen header{display:none}main:fullscreen canvas,canvas{max-height:calc(100dvh - 106px)}}

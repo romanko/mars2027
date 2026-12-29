@@ -39,36 +39,3 @@ function opening(t){
  c.restore()
  if(t>6.4)tr(960,407,1,()=>{glow(0,0,280,'#02071bff');txt('Mission architecture',0,0,56,white)},0,step(t,6.4,6.96)*(1-step(t,7.82,8.4)))
 }
-function draw(s){
- let t=story(s)
- elapsed=t
- let u=remap(t),ct=filmClock(u),d=convert(ct,0)
- c.drawImage(sky,0,0)
- if(t<8){opening(t);d=B*(1-step(t,5.48,7.42))}
- else if(t<22){calendar(ct);prep(u);if(t<8.4)opening(t);if(s>10.45&&s<27)tr(0,0,1,()=>testFlight(s),0,step(s,10.45,10.98));if(s>=27)tr(0,0,1,()=>tankers(t),0,1-step(t,21.15,21.9))}
- else if(t<55)packScene(u)
- else if(u<64.5)calendar(ct)
- else if(u<82.45){
- landing(u)
- }else if(t<138)upgrade(u)
- else summaryCard()
- if(s>=136.7&&s<140)recap()
- if(s>=10.5&&s<34)d=flightDay(s)
- captionBand(s,d)
- if(logo.naturalWidth)c.drawImage(logo,1757,20,139,127)
-}
-function slide(e){let b=C.getBoundingClientRect(),v=cl(((e.clientX-b.left)/b.width*1920-106)/1708)*Z
- let lo=8,hi=153;for(let i=0;i<36;i++){let m=(lo+hi)/2;if(flightDay(m)<v)lo=m;else hi=m}
- let result=events.map((a,j)=>Math.abs(v-a)<7?[8,34,114][j]:null).find(x=>x!==null)
- seek(result??hi)}
-C.onpointerdown=e=>{if((e.clientY-C.getBoundingClientRect().top)/C.getBoundingClientRect().height>.94){scrub=true;C.setPointerCapture(e.pointerId);slide(e)}else pause()}
-C.onpointermove=e=>{if(scrub)slide(e)}
-C.onpointerup=C.onpointercancel=()=>scrub=false
-onkeydown=e=>{
- if(e.code==='Space'){if(e.target.closest('button,a'))return;e.preventDefault();pause()}
- if(e.key==='ArrowLeft'||e.key==='ArrowRight')seek(time+(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?.1:1))
- if(e.code==='BracketLeft'||e.key==='PageUp')seek([...chapters].reverse().find(a=>a[0]<time-.25)?.[0]??0)
- if(e.code==='BracketRight'||e.key==='PageDown')seek(chapters.find(a=>a[0]>time+.1)?.[0]??lengthSec)
- if(e.key==='Home')seek(0);if(e.key==='End')seek(lengthSec);if(e.code==='KeyF')C.requestFullscreen()
-}
-Promise.all([ready,logo.decode(),capture.decode(),ladderPhoto.decode()]).then(()=>{last=performance.now();draw(time);requestAnimationFrame(loop)})

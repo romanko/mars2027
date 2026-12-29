@@ -1,1 +1,13 @@
 Mars map by Solar System Scope • https://www.solarsystemscope.com/textures/ • CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ • Adapted for a shaded rotating globe.
+Korolev crater, HRSC / Mars Express. ESA/DLR/FU Berlin, CC BY-SA 3.0 IGO.
+https://creativecommons.org/licenses/by-sa/3.0/igo/
+Perspective supplied by the author of the project (korolev.png)
+https://www.esa.int/ESA_Multimedia/Images/2018/12/Perspective_view_of_Korolev_crater
+Plan view (plan.jpg)
+https://www.esa.int/ESA_Multimedia/Images/2018/12/Plan_view_of_Korolev_crater
+Scene 02 crops and scales these views, crossfades between projections and overlays an illustrative marker. The adapted views retain the same licence.
+
+v4.0 · Concept suit insignia, used to identify the proposed hardware.
+Tesla T symbol — https://commons.wikimedia.org/wiki/File:Tesla_T_symbol.svg
+SpaceX wordmark — https://commons.wikimedia.org/wiki/File:SpaceX-Logo.svg
+The design is a project illustration by Команда Корольова. No affiliation or endorsement is implied.

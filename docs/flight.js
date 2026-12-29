@@ -13,17 +13,17 @@ function convert(v,k){let i=1;while(i<stops.length-1&&v>stops[i][k])i++;let a=st
 function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill()}
 function glow(x,y,r,col){let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00');dot(x,y,r,g)}
 function line(points,col,w=1,dash=[]){c.beginPath();for(let p of points)c.lineTo(...p);c.strokeStyle=col;c.lineWidth=w;c.setLineDash(dash);c.stroke();c.setLineDash([])}
-function txt(s,x,y,h,col=white,align='center',weight=600){c.font=weight+' '+h+'px system-ui';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.lineJoin='round';c.strokeStyle='#040a14db';c.lineWidth=h*.105;paint(c,s,x,y,true)}
-function dates(d,x,y,size=19,align='center'){let w=size*.96; if(align==='right')x-=w*12;x=Math.max(32,Math.min(1590,x));txt(dateStr(d),x,y,w,blue,'left');txt(dateStr(d,true),x+w*6.95,y,w,red,'left')}
+function txt(s,x,y,h,col=white,align='center',weight=500){h=h>=48?36:h>36?32:h;c.font='300 '+h+'px Manrope,system-ui';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.lineJoin='round';c.strokeStyle='#040a14db';c.lineWidth=h*.064;paint(c,s,x,y,true)}
+function dates(d,x,y,size=19,align='center'){let w=size*.96; if(align==='right')x-=w*12;x=Math.max(32,Math.min(1590,x));txt(dateStr(d),x,y,w,blue,'left');txt(dateStr(d,true),x+w*7.5,y,w,red,'left')}
 const labels=[];let seed=81;const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
 function layer(w,h){let l=document.createElement('canvas');l.width=w;l.height=h;return l}
 c.fillStyle='#030812';c.fillRect(0,0,1920,1080)
 for(let i=0;i<110;i++)glow(rnd()*1920,rnd()*1000,70+rnd()*360,'#12356513')
 for(let i=0;i<4200;i++){let x=rnd()*1920,y=rnd()*1080,r=rnd()**5;dot(x,y,.34+r*1.1,'#cde5ff'+(36+Math.floor(155*rnd())).toString(16));if(r>.96)glow(x,y,6,'#acd9ff47')}
-const sky=layer(1920,1080);sky.getContext('2d',{willReadFrequently:true}).drawImage(C,0,0);c.clearRect(0,0,1920,1080)
-let logo=new Image();logo.src='galaxy.png'
+let sky=layer(1920,1080);sky.getContext('2d',{willReadFrequently:true}).putImageData(c.getImageData(0,0,1920,1080),0,0);c.clearRect(0,0,1920,1080)
+let logo=new Image();logo.src='emblem.svg'
 const xy=(j,p)=>[465+j*990+p[0]*209,474+p[1]*209]
-for(let j of [0]){
+function orbit41(){c.save();c.clearRect(0,0,1920,1080);labels.length=0;for(let j of [0]){
  let [x,y]=xy(j,[0,0]);glow(x,y,285,'#174b7842')
  for(let m of [false,true]){
  let col=m?red:blue,orb=m?data.m:data.e
@@ -42,9 +42,11 @@ for(let j of [0]){
  glow(x,y,115,'#ff9d2544');glow(x,y,44,'#ffb235ab');dot(x,y,14,'#fff4b8')
  let f=F[j];line(f.path.map(p=>xy(j,p)),ships[j]+'99',2.4,[6,6])
 }
-const bg=layer(1920,1080);bg.getContext('2d',{willReadFrequently:true}).drawImage(C,0,0)
+bg=layer(1920,1080);bg.getContext('2d',{willReadFrequently:true}).drawImage(C,0,0);c.restore()}
+let bg;orbit41()
 C.oncontextrestored=()=>draw(time)
 function craft(x,y,angle,col,scale=1){
+ if(typeof target34==='function')target34('craft',x,y,Math.max(33,23*scale))
  c.save();c.translate(x,y);c.rotate(angle);c.scale(scale,scale)
  glow(0,0,33,col+'91')
  let g=c.createLinearGradient(0,-5,0,5);g.addColorStop(0,'#8196af');g.addColorStop(.25,'#fffffa');g.addColorStop(1,'#516375')
@@ -52,24 +54,32 @@ function craft(x,y,angle,col,scale=1){
  for(let z of [1,-1]){c.fillStyle=col;c.beginPath();c.moveTo(-19,0);c.lineTo(-20,11*z);c.lineTo(-15,11*z);c.lineTo(-6,4*z);c.lineTo(7,4*z);c.lineTo(10,8*z);c.lineTo(14,8*z);c.lineTo(17,0);c.stroke();c.fill()}
  c.fillStyle=g;c.beginPath();c.moveTo(-19,-4.5);c.lineTo(8,-4.5);c.quadraticCurveTo(16,-4.5,23,0);c.quadraticCurveTo(16,4.5,8,4.5);c.lineTo(-19,4.5);c.closePath();c.stroke();c.fill();c.fillStyle=col;c.fillRect(-18,-4,4,8);c.restore()
 }
-function sat(x,y,ang=0,s=1){c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s);c.fillStyle=white;c.fillRect(-4,-4,8,8);for(let j of [-1,1]){c.fillStyle='#8db9f7';c.fillRect(j*10-5,-3,10,6)}c.restore()}
+function sat(x,y,ang=0,s=1){
+ if(typeof target34==='function')target34('orbSL',x,y,33)
+ c.save();c.translate(x,y);c.rotate(ang);c.scale(s,s)
+ box(-2.5,-6,5,12,white,1)
+ for(let i of [-1,1]){line([[0,0],[i*5,0]],gray,1);box(i<0?-18:4,-2.7,14,5.4,'#72b9ef',.6);for(let k=1;k<4;k++)line([[i*(4+k*3.5),-2.7],[i*(4+k*3.5),2.7]],'#35546e',.6)}
+ c.restore()
+}
 // Illustrative burn cues on the time-compressed trajectory.
 function retroCue(t){
  const u=(t-10)/4
  return {spin:pi*(smooth(u/.27)-smooth((u-.75)/.25)),
          fire:smooth((u-.27)/.07)*(1-smooth((u-.66)/.09))}
 }
-function panel(j,d,t){
+function panel(j,d,t,windowOnly=false){
  let f=F[j],col=ships[j],k=d-f.start,n=f.end-f.start,u=cl(k/n),P=q=>xy(j,q),at=a=>P(point(f.path,a)),[x,y]=at(k),[x0,y0]=at(k-.5),[x1,y1]=at(k+.5)
- if(k>=0)line([...f.path.slice(0,Math.floor(n*u)+1).map(P),[x,y]],col,3.7)
+ if(!windowOnly&&k>=0)line([...f.path.slice(0,Math.floor(n*u)+1).map(P),[x,y]],col,3.7)
  let earth=P(planet(d,false)),mars=P(planet(d,true))
  for(let [p,h] of [[earth,blue],[mars,red]]){glow(...p,30,h+'88');dot(...p,10,h);dot(p[0]-3,p[1]-3,4,'#ffffff77')}
+ target34("planetEarth",...earth,34);target34("planetMars",...mars,34);target34("orbiter",x,y,43);if(k>1&&k<n-1)target34("lead38",...at(Math.min(n,k+12)),25)
+ if(windowOnly)return
  let ends=[at(0),at(n)]
  for(let [i,[a,b]] of ends.entries()){
  dot(a,b,6,col)
- let X=a+(j?99:-64),Y=b+(i?-45:-102)
+ let X=i?a+(j?99:-64):275,Y=i?b-45:877
  line([[a,b],[X,Y]],col+'aa',1.5)
- dates(i?(j?Z:B):f.start,X+(j?6:-6),Y-14,22,j?'left':'right')
+ if(i)dates(j?Z:B,X+(j?6:-6),Y-14,22,j?'left':'right');else dates(f.start,50,893,22,'left')
  }
  if(!j&&d>A){let pts=[ends[1],...data.relay.slice(0,Math.floor(d-A))].map((q,i)=>i?P(q):q)
  let a=P(point([planet(A,true),...data.relay],d-A))
@@ -77,7 +87,7 @@ function panel(j,d,t){
  c.save();c.globalAlpha=w
  for(let p of [earth,mars]){line([p,a],'#bde6ff90',1.5,[5,7]);let k=(t*.75)%1;dot(mix(p[0],a[0],k),mix(p[1],a[1],k),3,white)}
  c.restore()} 
- line([...pts,a],white+'88',1.6,[4,5]);sat(...a,.3,.75);if(d>A+40)txt('SL1',a[0]+22,a[1],15,white,'left')}
+ line([...pts,a],white+'88',1.6,[4,5]);target34("relay35",...a,29);sat(...a,.3,.75);if(d>A+40)txt('SL1',a[0]+22,a[1],15,white,'left')}
  if(k>=0&&k<n){
  const {spin,fire}=retroCue(t)
  const launch=smooth((t-3)/.15)*(1-smooth((t-4.25)/.45))
@@ -125,7 +135,7 @@ function sphere(r,T,d){
  glow(0,0,r*1.42,'#ed704d69');c.drawImage(globe,-r,-r,2*r,2*r)
  if(T>=34){
  let b=165*rad-rot,x=r*cos(73*rad)*sin(b),y=r*(st*cos(73*rad)*cos(b)-ct*sin(73*rad))
- c.strokeStyle=yellow;c.lineWidth=2;c.beginPath();c.arc(x,y,8,0,tau);c.stroke()
+ target34("crater",x,y,24);c.strokeStyle=yellow;c.lineWidth=2;c.beginPath();c.arc(x,y,8,0,tau);c.stroke()
  line([[x,y],[66,-118],[128,-118]],yellow,1.3);txt('KOROLEV',97,-135,16,yellow)
  if(T>=37){dot(x,y,4,yellow);for(let i=0;i<3;i++){let p=(T*.75+i/3)%1;c.globalAlpha=1-p;c.beginPath();c.arc(x,y,5+30*p,0,tau);c.stroke()}c.globalAlpha=1}
  }
@@ -158,11 +168,13 @@ function heatChart(t){
   line(pts,col+'94',1.6)
   line([...pts.slice(0,Math.floor(k)+1),m],col,2.3)
   dot(...m,3,col)
-  dot(...pts.reduce((a,b)=>a[1]<b[1]?a:b),3,col)
+  const peak=pts.reduce((a,b)=>a[1]<b[1]?a:b)
+  target34(i?'maxNoBurn':'maxBurn',...peak,27)
+  dot(...peak,3,col)
  }
  txt('NO BURN   2,024.9',-78,154,15,ash)
- txt('−72.8%',111,169,29,yellow)
- txt('PEAK FLUX',111,194,12,yellow)
+ txt('×3,68',111,167,21,yellow)
+ txt('−72,8 %',111,191,14,yellow)
  txt('RETROBURN   550.0',-88,294,16,coral);txt('EARTH   566.9',97,294,16,blue)
  
 }
@@ -255,7 +267,7 @@ function center(t,d){
  txt(t<36.4?v[1].toFixed(2)+' km/s    /    '+v[0].toFixed(1)+' km':'IGNITION   /   1.99 km',0,159,18,yellow)
  }else{
  let [title,v]=t<27?['↗   57,478 km','48 h 28 min']:t<32?['SL2   +   SL3','TARGET  250 km']:['02   /   125 km','4.80 km/s']
- txt(title,0,170,21,white);txt(v,0,207,26,yellow)}
+ target34('wait',0,207,65);txt(title,0,170,21,white);txt(v,0,207,26,yellow)}
  }
  c.restore()
 }
@@ -265,12 +277,12 @@ function calendar(t,quiet=false){
  c.fillStyle=dark;c.fillRect(0,0,1920,1080);c.drawImage(sky,0,0)
  {
  const j=0,x=465
- c.save();c.translate(x-147*f+495*(1-smooth((t-8)/2)),474);c.scale(s,s);c.translate(-x,-474)
+ c.save();c.translate(x-147*f+(t<=6.5?120:495*(1-smooth((t-8)/2))),474);c.scale(s,s);c.translate(-x,-474)
  c.drawImage(bg,j*960,0,960,1080,j*960,0,960,1080);panel(j,d,t);c.restore()
  }
  
  if(!quiet)center(t,d)
  if(t>3&&t<9){
- c.save();c.globalAlpha=smooth(t-3)*(1-smooth(t-8));c.translate(1550,260)
+ c.save();c.globalAlpha=smooth(t-3)*(1-smooth(t-8));c.translate(1480,245)
  let p=smooth((t-3)/2);line([[-36,0],[25+64*p,0]],white,2);craft(-67,0,pi,yellow,1.65);sat(32+64*p,0,0,.7+1.2*p);txt('SL1   /   POWER LINK',0,64,18,white);c.restore()}
 }
