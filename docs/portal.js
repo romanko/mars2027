@@ -13,8 +13,20 @@ function page(){
  const link=(id,href,label)=>{el(id).href=href;el(id).textContent=label}
  const home='https://romanko.github.io/'+l+'/'
  el('home').href=home
- el('home').querySelector('span').textContent=tr('Vadym Romanko|Вадим Романко|Вадим Романко')
+ el('home').querySelector('span').textContent=tr('Vadym Romanko|Вадим Романько|Вадим Романько')
  el('visit').href=home
+ el('pitch').textContent=tr('What if Starship were already on Mars when the next launch window opens?|А що, як до відкриття наступного стартового вікна Старшип уже стоятиме на Марсі?|А что, если к открытию следующего стартового окна Старшип уже будет на Марсе?')
+ el('watch').textContent='▶  '+tr('Watch film|Дивитися фільм|Смотреть фильм')
+ el('engineering').innerHTML='<h2>'+tr('Engineering materials|Інженерні матеріали|Инженерные материалы')+'</h2><div class="resources"></div>'
+ const links=[
+ [home+'mars-2027.html',tr('Engineering archive|Інженерний архів|Инженерный архив')],
+ [home+'ice-base.html',tr('Ice Base|Льодова база|Ледовая база')],
+ [home+'oases.html',tr('Oases on Mars|Оазиси на Марсі|Оазисы на Марсе')]]
+ for(const [url,label] of links){
+  const a=document.createElement('a')
+  a.href=url;a.textContent=label+' ↗'
+  el('engineering').lastChild.append(a)
+ }
  document.querySelectorAll('nav a').forEach(a=>{
   if(a.lang===l)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
   a.onclick=e=>{
@@ -60,11 +72,26 @@ document.addEventListener('click',e=>{
  if(!n||e.metaKey||e.ctrlKey||e.shiftKey)return
  e.preventDefault();openScene(n);player.play().catch(()=>{})
 })
+const poster=el('poster')
+poster.onclick=()=>{
+ if(loading42){
+  poster.setAttribute('aria-busy','true')
+  el('watch').textContent=ui41('Завантаження…','Loading…','Загрузка…')
+  audioEl42.addEventListener('loadedmetadata',()=>{
+   poster.removeAttribute('aria-busy')
+   el('watch').textContent=ui41('▶ Дивитися фільм','▶ Watch film','▶ Смотреть фильм')
+  },{once:true})
+ }
+ player.play().catch(()=>{poster.hidden=false})
+}
+audioEl42.addEventListener('playing',()=>{poster.hidden=true})
+audioEl42.addEventListener('seeking',()=>{if(audioEl42.currentTime>.1)poster.hidden=true})
 const original=menu.onchange
-menu.onchange=()=>{original();sync();history.replaceState(null,'',address(current41,scene()))}
+menu.onchange=()=>{poster.hidden=true;original();sync();history.replaceState(null,'',address(current41,scene()))}
 audioEl42.addEventListener('timeupdate',sync)
 page()
 const n=Number(new URLSearchParams(location.search).get('scene'))
 if(Number.isInteger(n)&&n>0&&n<=19)openScene(n)
+else poster.hidden=false
 if(['#review','#timeline','#script'].includes(location.hash))document.querySelector(location.hash).scrollIntoView()
 })()
