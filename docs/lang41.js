@@ -21,8 +21,8 @@ function updateButtons41(){
 }
 function select41(l){
  current41=l;pick41.value=l;document.documentElement.lang=l
- document.title=ui41('Марс','Mars','Марс')+'-2027 · v4.2'
- document.querySelector('small').textContent='v4.2 · '+ui41('Два голоси','Two voices','Два голоса')
+ document.title=ui41('Марс','Mars','Марс')+'-2027 · v4.3'
+ document.querySelector('small').textContent='v4.3 · '+ui41('Два голоси','Two voices','Два голоса')
  menu.ariaLabel=ui41('Сцена','Scene','Сцена')
  document.querySelector('#prev').ariaLabel=ui41('Попередня сцена','Previous scene','Предыдущая сцена')
  document.querySelector('#next').ariaLabel=ui41('Наступна сцена','Next scene','Следующая сцена')

@@ -105,9 +105,9 @@ const plan42=[
   "Check the Artemis allocation",
   "Звірка резерву Artemis",
   "Сверка резерва Artemis",
-  "Credit 285 t from 2 test transfers only if lunar reserves remain intact. This would leave 9 more flights.",
-  "Зарахувати 285 т із 2 випробувань лише за збереження місячного резерву. Тоді знадобляться ще 9 рейсів.",
-  "Засчитать 285 т из 2 испытаний только при сохранении лунного резерва. Тогда понадобятся ещё 9 рейсов."
+  "Count two trial transfers only if Artemis retains its allocation. Nine more flights cover the ideal case.",
+  "Два тестові рейси враховуємо лише за збереження запасу Artemis. В ідеальному випадку далі потрібно дев’ять рейсів.",
+  "Два испытательных рейса учитываем только при сохранении запаса Artemis. В идеальном случае потребуется ещё девять рейсов."
  ],
  [
   11,
@@ -115,19 +115,19 @@ const plan42=[
   "Reconcile flights 3–10",
   "Баланс після рейсів 3–10",
   "Баланс после рейсов 3–10",
-  "After 10 full transfers, verify 1,475 t aboard and a shortfall of 125 t.",
-  "Після 10 повних передач звірити запас 1 475 т. До цілі бракує 125 т.",
-  "После 10 полных передач сверить запас 1 475 т. До цели не хватает 125 т."
+  "After ten flights the depot holds 1,475 t. Deliver at least 125 t more, plus losses during the final transfer.",
+  "Після десяти рейсів на танкері 1 475 т. Доставити ще щонайменше 125 т і компенсувати втрати останньої передачі.",
+  "После десяти рейсов на танкере 1 475 т. Доставить ещё минимум 125 т и компенсировать потери последней передачи."
  ],
  [
   11,
   "—",
-  "Top up on flight 11",
-  "Завершення заправки рейсом 11",
-  "Завершение заправки рейсом 11",
-  "Take only 125 t net. Verify 1,600 t usable and the oxygen-to-methane ratio.",
-  "Прийняти лише 125 т після втрат. Перевірити запас 1 600 т і співвідношення кисню та метану.",
-  "Принять только 125 т после потерь. Проверить запас 1 600 т и соотношение кислорода и метана."
+  "Close the depot budget",
+  "Перевірка запасу танкера",
+  "Проверка запаса танкера",
+  "11 full deliveries yield 1,617.5 t before capacity limits. With an empty receiver, 5% final transfer losses require a 12th flight and staged transfer if the depot holds only 1,600 t.",
+  "11 повних рейсів дають 1 617,5 т без обмеження місткості. За порожнього приймача і 5% втрат останньої передачі потрібен 12-й рейс, а для танкера на 1 600 т ще й поетапне передавання.",
+  "11 полных рейсов дают 1 617,5 т без ограничения ёмкости. При пустом приёмнике и 5% потерь последней передачи нужен 12-й рейс, а для танкера на 1 600 т ещё и поэтапная передача."
  ],
  [
   11,
@@ -195,9 +195,9 @@ const plan42=[
   "Verify power from SL1",
   "Живлення від SL1",
   "Питание от SL1",
-  "Measure power available to the cooling system. The SL1 design target is 55 kW at 1 AU.",
-  "Виміряти доступну для охолодження потужність. Проєктна ціль SL1 — 55 кВт на відстані 1 а. о. від Сонця.",
-  "Измерить доступную для охлаждения мощность. Проектная цель SL1 — 55 кВт на расстоянии 1 а. е. от Солнца."
+  "At 55 kW at 1 AU, ideal output falls to 13.35 kW on day 336. Verify net power after pointing, conversion and spacecraft loads.",
+  "За 55 кВт на 1 а. о. ідеальна потужність на 336-ту добу падає до 13,35 кВт. Врахувати орієнтацію, перетворення та власні потреби супутника.",
+  "При 55 кВт на 1 а. е. идеальная мощность на 336-е сутки падает до 13,35 кВт. Учесть ориентацию, преобразование и собственные нужды спутника."
  ],
  [
   5,
@@ -315,9 +315,9 @@ const plan42=[
   "Measure peak heating",
   "Пік теплового потоку",
   "Пик теплового потока",
-  "Compare the measured peak with 550 kW/m² at 46.17 km. This is a model target, not a safety limit.",
-  "Зіставити виміряний пік із 550 кВт/м² на висоті 46,17 км. Це ціль моделі, безпечну межу ще слід встановити.",
-  "Сопоставить измеренный пик с 550 кВт/м² на высоте 46,17 км. Это цель модели, безопасную границу ещё предстоит установить."
+  "Compare the first peak of 550 kW/m² with the integrated load of 85.21 MJ/m². Check the material response over both passes.",
+  "Перший пік 550 кВт/м², інтегральне навантаження 85,21 МДж/м². Перевірити реакцію матеріалу за обидва проходи.",
+  "Первый пик 550 кВт/м², интегральная нагрузка 85,21 МДж/м². Проверить реакцию материала за оба прохода."
  ],
  [
   13,
@@ -382,7 +382,7 @@ const plan42=[
  [
   14,
   "—",
-  "Weigh in for descent",
+  "Check descent mass",
   "Звірка маси перед спуском",
   "Сверка массы перед спуском",
   "Include 0.682 t of modeled losses after SL1 separation. Verify 246.46 t total and 69.35 t of propellant.",
@@ -405,9 +405,9 @@ const plan42=[
   "Measure the second peak",
   "Другий пік нагріву",
   "Второй пик нагрева",
-  "Check the second peak of 157.5 kW/m² near 43.73 km and compare both thermal histories.",
-  "Звірити другий пік 157,5 кВт/м² на висоті близько 43,73 км і порівняти нагрів за обидва проходи.",
-  "Сверить второй пик 157,5 кВт/м² на высоте около 43,73 км и сравнить нагрев за оба прохода."
+  "Second pass to engine ignition. Check 157.5 kW/m² peak and 37.02 MJ/m² integrated load against the thermal history of the first pass.",
+  "Другий прохід до запуску двигунів. Перевірити пік 157,5 кВт/м² та 37,02 МДж/м² з урахуванням першого проходу.",
+  "Второй проход до запуска двигателей. Проверить пик 157,5 кВт/м² и 37,02 МДж/м² с учётом первого прохода."
  ],
  [
   15,
@@ -492,7 +492,7 @@ const plan42=[
  [
   16,
   "—",
-  "Lower Optimus to the ice",
+  "Optimus climbs down",
   "Спуск Optimus на лід",
   "Спуск Optimus на лёд",
   "Monitor grip on the ladder and confirm stable footing before releasing the last rung.",

@@ -50,3 +50,14 @@ summary span{display:inline-block;font-size:14px;min-width:92px}
 .resources a:first-child{color:#ffb078}
 @media(max-height:560px){#pitch{font-size:min(4.3vh,2.6vw)}#watch{bottom:5%;padding:.35em 1em}}
 @media(max-width:560px){#pitch{width:60%;font-size:3.45vw}#watch{padding:.4em .85em;bottom:7%}.resources{font-size:13px;gap:8px 16px}}
+#brief,#timeline h3,#end43 h2{color:#ffb078}
+#brief{padding:8px 14px;border:1px solid #ad805b;border-radius:7px;background:#241e1c}
+#pitch43 p,#end43 p{margin:4px 0;max-width:84ch}
+#pitch43 h2{margin:0 0 4px}
+#timeline h3{font-size:17px;font-weight:500;margin:24px 0 10px}
+#deep{min-width:12ch}
+@media(max-width:760px){.actions #download{width:auto}.actions{justify-content:flex-start;gap:14px}#pitch43 h2{font-size:18px}#sel,button,select{font-size:13px}.stats div{font-size:14px}#watch{font-size:14px}}
+#pitch43 h2{text-wrap:balance}
+#review .stats div{align-items:baseline;border-bottom:1px solid #c0dcff16}
+#review .stats div span{margin-left:auto}
+@media(max-width:760px){.stats div{flex-wrap:wrap;gap:3px 12px}main:fullscreen #sel{font-size:15px}}
