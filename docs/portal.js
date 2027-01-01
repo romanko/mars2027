@@ -22,6 +22,7 @@ function page(){
  el('pitch43').innerHTML='<h2>'+tr('One Starship. One Optimus. Three Starlinks.|Один Старшип. Один Оптимус. Три Старлінки.|Один Старшип. Один Оптимус. Три Старлинка.')+'</h2><p>'+tr('Depart Earth in May 2027. Target a November 2028 landing. Use early flight data to plan the next fleet while keeping Artemis first.|Відліт у травні 2027-го. Цільова посадка в листопаді 2028-го. Перші дані допоможуть спланувати наступні польоти зі збереженням пріоритету Artemis.|Отлёт в мае 2027-го. Целевая посадка в ноябре 2028-го. Первые данные помогут спланировать следующие полёты с сохранением приоритета Artemis.')+'</p>'
  link('brief','engineering/Brief-'+l+'.pdf',tr('Engineering Brief|Інженерний огляд|Инженерный обзор')+' · PDF')
  el('end43').innerHTML='<p>'+tr('Every milestone delivers engineering data. Every flight makes the next one better.|Кожен етап дає інженерні дані. Кожен політ допомагає вдосконалити наступний.|Каждый этап даёт инженерные данные. Каждый полёт помогает улучшить следующий.')+'</p><h2>'+tr('Why wait until December 2028 to start learning how to land on Mars?|Навіщо чекати до грудня 2028 року, щоб почати вчитися сідати на Марс?|Зачем ждать до декабря 2028 года, чтобы начать учиться садиться на Марс?')+'</h2>'
+ el('brief').target='_blank';el('brief').rel='noopener'
  el('engineering').innerHTML='<h2>'+tr('Engineering materials|Інженерні матеріали|Инженерные материалы')+'</h2><div class="resources"></div>'
  const links=[
  ['engineering/Project-'+l+'.pdf',tr('Project documentation|Документація проєкту|Документация проекта')+' · PDF'],
@@ -32,7 +33,8 @@ function page(){
  [home+'oases.html',tr('Oases on Mars|Оазиси на Марсі|Оазисы на Марсе')]]
  for(const [url,label] of links){
   const a=document.createElement('a')
-  a.href=url;a.textContent=label+' ↗'
+  if(url.endsWith('.pdf')){a.target='_blank';a.rel='noopener'}
+  a.href=url;a.textContent=label
   el('engineering').lastChild.append(a)
  }
  document.querySelectorAll('nav a').forEach(a=>{
@@ -40,9 +42,9 @@ function page(){
   a.onclick=e=>{
    if(e.metaKey||e.ctrlKey||e.shiftKey)return
    e.preventDefault()
+   portalLanguage.remember(a.lang)
    if(a.lang===current41)return
    const n=scene()
-   try{localStorage.setItem('mars2027.lang',a.lang)}catch{}
    pick41.value=a.lang;pick41.onchange()
    history.replaceState(null,'',address(current41,n))
    page()
@@ -52,7 +54,7 @@ function page(){
  document.querySelector('.intro a').textContent=tr('Mission timeline|Циклограма|Циклограмма')+' ↓'
  speed.ariaLabel=tr('Playback speed|Швидкість|Скорость')
  link('download',base+'/releases/download/v4.2/Mars-2027-v4.2-'+l.toUpperCase()+'.mp4','↓ '+tr('Download|Завантажити|Скачать')+' MP4 · Full HD · '+[155,154,163][i]+tr(' MB| МБ| МБ'))
- link('calendar','calendar.html?lang='+l,tr('Orbital calendar|Орбітальний календар|Орбитальный календарь')+' ↗')
+ link('calendar','calendar.html?lang='+l,tr('Orbital calendar|Орбітальний календар|Орбитальный календарь'))
  const copy=tr('Copy scene link|Копіювати посилання на сцену|Копировать ссылку на сцену')
  el('deep').textContent=copy
  el('deep').onclick=async e=>{
@@ -87,7 +89,7 @@ function page(){
  const lines=d.cues.filter(c=>c.start>=d.scenes[k]-.01&&c.start<(d.scenes[k+1]??Infinity)-.01).map(c=>c.line)
  return '<details><summary><span class="num">'+fmt(d.scenes[k])+'</span>'+title+'</summary><p>'+lines.join(' ')+'</p><p><a data-scene="'+(k+1)+'" href="'+address(l,k+1)+'">▶ '+title+'</a></p></details>'
  }).join('')
- el('links').innerHTML='<a href="'+home+'">'+tr('Team Korolev|Команда Корольова|Команда Королёва')+' ↗</a><a href="credits.txt">'+tr('Credits|Джерела|Источники')+'</a><a href="'+base+'">GitHub ↗</a>'
+ el('links').innerHTML='<a href="'+home+'">'+tr('Korolyov’s Team|Команда Корольова|Команда Королёва')+'</a><a href="credits.txt">'+tr('Credits|Джерела|Источники')+'</a><a href="'+base+(l==='en'?'':'/blob/main/README.'+l+'.md')+'">GitHub</a>'
 }
 speed.onchange=()=>audioEl42.defaultPlaybackRate=audioEl42.playbackRate=parseFloat(speed.value)
 document.addEventListener('click',e=>{

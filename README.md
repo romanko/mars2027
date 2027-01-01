@@ -1,33 +1,25 @@
-# Mars-2027 · v4.3
+[![Mars 2027 · Robotic mission · v4.3](assets/profile/mars-en.jpg)](https://romanko.github.io/mars2027/?lang=en)
 
-[Interactive film](https://romanko.github.io/mars2027/) · [Full HD · film v4.2](https://github.com/romanko/mars2027/releases/tag/v4.2) · [Team projects](https://romanko.github.io/)
+[**Interactive mission**](https://romanko.github.io/mars2027/?lang=en) · **`EN`** [UA](README.uk.md) [RU](README.ru.md)
 
-## English
+**One Starship, one Optimus robot and three Starlink satellites.** Could a robotic mission reach the ice of Korolev crater before the December 2028 launch window? The model covers cryogenic propellant storage, two passes through the Martian atmosphere and experiments on the surface.
 
-[Engineering Brief](https://romanko.github.io/mars2027/engineering/Brief-en.pdf) · [Project documentation](https://romanko.github.io/mars2027/engineering/Project-en.pdf) · [DOCX](https://romanko.github.io/mars2027/engineering/Project-en.docx) · [Calculations](https://romanko.github.io/mars2027/engineering/Audit.zip)
+[Timeline](https://romanko.github.io/mars2027/?lang=en#timeline) · [Transcript](https://romanko.github.io/mars2027/?lang=en#script) · [Orbital calendar](https://romanko.github.io/mars2027/calendar.html?lang=en) · [Scene 6 · Starlink](https://romanko.github.io/mars2027/?lang=en&scene=6)
 
-[Watch in English](https://romanko.github.io/mars2027/?lang=en) · [Download MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-EN.mp4) · [Mission timeline](https://romanko.github.io/mars2027/?lang=en#timeline) · [Transcript](https://romanko.github.io/mars2027/?lang=en#script)
+**Engineering files · 4.3**<br>
+[Brief · PDF](https://romanko.github.io/mars2027/engineering/Brief-en.pdf) · [Project · PDF](https://romanko.github.io/mars2027/engineering/Project-en.pdf) · [DOCX](https://romanko.github.io/mars2027/engineering/Project-en.docx) · [Calculations · ZIP](https://romanko.github.io/mars2027/engineering/Audit.zip)
 
-Could Starship land on the ice of Korolev Crater before the December 2028 launch window? Explore the proposed trajectory, cryogenic storage, two atmospheric passes and surface experiments. Independent concept by Team Korolev. Dates and performance estimates belong to the mission model.
+[Film 4.2 · Full HD](https://github.com/romanko/mars2027/releases/tag/v4.2) · [Download MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-EN.mp4)
 
-## Українська
+This is an independent proposal by Korolyov’s Team. Dates and performance estimates belong to the model.
 
-[Інженерний огляд](https://romanko.github.io/mars2027/engineering/Brief-uk.pdf) · [Документація проєкту](https://romanko.github.io/mars2027/engineering/Project-uk.pdf) · [DOCX](https://romanko.github.io/mars2027/engineering/Project-uk.docx) · [Розрахунки](https://romanko.github.io/mars2027/engineering/Audit.zip)
+<details>
+<summary>Local preview and related work</summary>
 
-[Дивитися українською](https://romanko.github.io/mars2027/?lang=uk) · [Завантажити MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-UK.mp4) · [Циклограма](https://romanko.github.io/mars2027/?lang=uk#timeline) · [Текст озвучки](https://romanko.github.io/mars2027/?lang=uk#script)
+From the repository root, run `python3 -m http.server 8000 --directory docs` and open `http://localhost:8000/`.
 
-Чи може Старшип сісти на лід кратера Корольова до відкриття стартового вікна у грудні 2028 року? Команда Корольова пропонує траєкторію, спосіб зберігання палива, два проходи крізь атмосферу та експерименти на поверхні. Дати й параметри розрахункові.
+[Starship Tower Jets](https://romanko.github.io/en/mechazilla.html) · [Image credits](docs/credits.txt)
 
-## Русский
+</details>
 
-[Инженерный обзор](https://romanko.github.io/mars2027/engineering/Brief-ru.pdf) · [Документация проекта](https://romanko.github.io/mars2027/engineering/Project-ru.pdf) · [DOCX](https://romanko.github.io/mars2027/engineering/Project-ru.docx) · [Расчёты](https://romanko.github.io/mars2027/engineering/Audit.zip)
-
-[Смотреть на русском](https://romanko.github.io/mars2027/?lang=ru) · [Скачать MP4](https://github.com/romanko/mars2027/releases/download/v4.2/Mars-2027-v4.2-RU.mp4) · [Циклограмма](https://romanko.github.io/mars2027/?lang=ru#timeline) · [Текст озвучки](https://romanko.github.io/mars2027/?lang=ru#script)
-
-Может ли Старшип сесть на лёд кратера Королёва до открытия стартового окна в декабре 2028 года? Команда Королёва предлагает траекторию, способ хранения топлива, два прохода через атмосферу и эксперименты на поверхности. Даты и параметры расчётные.
-
----
-
-[Scene 6 · Starlink](https://romanko.github.io/mars2027/?lang=en&scene=6) · [Image credits](docs/credits.txt) · [Starship Tower Jets](https://romanko.github.io/starship-tower-jets/)
-
-Local preview with Python 3 — run `python3 -m http.server 8000 --directory docs` and open http://localhost:8000/.
+<sub>[All projects](https://romanko.github.io/en/) · [Vadym Romanko](https://github.com/romanko) · [Banner credits](CREDITS.md)</sub>

@@ -664,7 +664,7 @@ const captions={
   "Испытание питания"
  ]
 }
-const locale=[new URLSearchParams(location.search).get("lang"),navigator.language.split("-")[0]].find(l=>["en","uk","ru"].includes(l))||"en"
+const locale=[new URLSearchParams(location.search).get('lang'),portalLanguage.preferred()].find(l=>['en','uk','ru'].includes(l))
 document.documentElement.lang=locale
 function L(value){
  const s=String(value),k=locale==='uk'?0:1

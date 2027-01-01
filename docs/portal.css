@@ -7,7 +7,11 @@ a:hover,summary:hover{color:#ffb078}
 #mission,.actions,#links,section{border-bottom:1px solid #c0dcff38;padding:14px 0}
 #home{color:#dce9f8;font-size:15px}
 nav a{font-size:14px;padding:8px 11px;border-radius:6px}
-nav [aria-current]{background:#233952;color:#ffb078}
+#mission nav{display:flex;flex:none}
+#mission nav a[lang]{color:#adb4bc;font-weight:500!important}
+#mission nav a[lang][aria-current]{background:#adb5bd24;color:#e0e3e7;font-weight:650!important}
+#mission nav a[lang]:is(:hover,:focus-visible){background:#adb5bd17;color:#f0f1f3}
+#mission nav a[lang]:focus-visible{outline:2px solid #bec5cd;outline-offset:-2px}
 .intro{padding:18px 0}
 h1{font-size:clamp(30px,4vw,50px);letter-spacing:-.045em;line-height:1.1;margin:0}
 em,#download,.num{color:#ffab69;font-style:normal}

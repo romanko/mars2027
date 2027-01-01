@@ -1,7 +1,7 @@
 const languages41=['uk','en','ru'],pick41=document.querySelector('#language')
-let pref42
-try{pref42=localStorage.getItem('mars2027.lang')}catch{}
-let current41=[new URLSearchParams(location.search).get('lang'),pref42,navigator.language.split('-')[0].toLowerCase()].find(l=>languages41.includes(l))||'en'
+const explicit41=new URLSearchParams(location.search).get('lang')
+let current41=languages41.includes(explicit41)?explicit41:portalLanguage.preferred()
+pick41.addEventListener('change',()=>portalLanguage.remember(pick41.value))
 const norm41=s=>String(s).trim().replace(/\s+/g,' ').replace(/\d+/g,'#')
 const ids41=new Map(Object.entries(texts41.uk.labels).map(([k,v])=>[norm41(v),k]))
 const missing41=new Set()
@@ -27,7 +27,7 @@ function select41(l){
  document.querySelector('#prev').ariaLabel=ui41('Попередня сцена','Previous scene','Предыдущая сцена')
  document.querySelector('#next').ariaLabel=ui41('Наступна сцена','Next scene','Следующая сцена')
  fs.textContent=ui41('На весь екран','Full screen','На весь экран')
- document.querySelector('#visit').textContent=ui41('Проєкт','Project','Проект')+' ↗'
+ document.querySelector('#visit').textContent=ui41('Проєкт','Project','Проект')
  score.scenes.forEach((s,i)=>menu.options[i].text=s.id+'  '+texts41[l].titles[i])
  updateButtons41()
  if(loaded){orbit41();draw(player.currentTime)}
